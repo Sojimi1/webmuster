@@ -1,0 +1,1298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Webmuster Academy — Learn web development, UI/UX design, digital marketing and IT skills. Courses for beginners to professionals in Nigeria."/>
+  <title>Webmuster Academy — Learn Digital Skills</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet"/>
+  <style>
+    :root{
+      --navy:#0a0f2e; --deep:#060b20; --accent:#00e5ff; --gold:#f5c542;
+      --green:#00e676; --purple:#b388ff; --orange:#ff9800;
+      --white:#f0f4ff; --muted:#8892b0; --card:#111630; --card2:#0d1228;
+      --border:rgba(0,229,255,0.15); --font-d:'Syne',sans-serif; --font-b:'DM Sans',sans-serif;
+      --radius:16px; --tr:0.28s cubic-bezier(0.4,0,0.2,1);
+    }
+    *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+    html{scroll-behavior:smooth;}
+    body{font-family:var(--font-b);background:var(--deep);color:var(--white);overflow-x:hidden;line-height:1.6;}
+    a{text-decoration:none;color:inherit;}
+    button{cursor:pointer;font-family:var(--font-b);}
+    img{max-width:100%;display:block;}
+    ul{list-style:none;}
+
+    /* NOISE */
+    body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:9998;opacity:.03;
+      background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");}
+    ::-webkit-scrollbar{width:6px;} ::-webkit-scrollbar-track{background:var(--deep);}
+    ::-webkit-scrollbar-thumb{background:rgba(0,229,255,.25);border-radius:3px;}
+
+    .container{max-width:1200px;margin:0 auto;padding:0 24px;}
+    .section-label{font-size:.72rem;font-weight:600;letter-spacing:3.5px;text-transform:uppercase;color:var(--accent);margin-bottom:12px;display:block;}
+    .section-title{font-family:var(--font-d);font-size:clamp(1.9rem,3.5vw,3rem);font-weight:800;letter-spacing:-1px;line-height:1.1;margin-bottom:14px;}
+    .section-desc{color:var(--muted);font-size:.95rem;max-width:520px;line-height:1.75;margin-bottom:52px;}
+    .btn{display:inline-flex;align-items:center;gap:8px;padding:13px 28px;border-radius:8px;font-weight:600;font-size:.92rem;border:none;transition:all var(--tr);white-space:nowrap;}
+    .btn-primary{background:var(--accent);color:var(--navy);}
+    .btn-primary:hover{transform:translateY(-2px);box-shadow:0 14px 32px rgba(0,229,255,.4);}
+    .btn-outline{background:transparent;border:1.5px solid rgba(0,229,255,.35);color:var(--white);}
+    .btn-outline:hover{border-color:var(--accent);color:var(--accent);background:rgba(0,229,255,.05);}
+    .reveal{opacity:0;transform:translateY(28px);transition:opacity .6s ease,transform .6s ease;}
+    .reveal.visible{opacity:1;transform:translateY(0);}
+
+    /* ── NAV ── */
+    #navbar{position:fixed;top:0;left:0;right:0;z-index:1000;height:70px;display:flex;align-items:center;
+      padding:0 40px;background:rgba(6,11,32,.85);backdrop-filter:blur(22px);border-bottom:1px solid var(--border);transition:all var(--tr);}
+    #navbar.scrolled{background:rgba(6,11,32,.97);box-shadow:0 4px 30px rgba(0,0,0,.4);}
+    .nav-inner{width:100%;display:flex;align-items:center;justify-content:space-between;max-width:1200px;margin:0 auto;}
+    .logo{font-family:var(--font-d);font-size:1.45rem;font-weight:800;letter-spacing:-.5px;}
+    .logo span{color:var(--accent);}
+    .logo sub{font-size:.65rem;color:var(--purple);font-weight:600;vertical-align:super;margin-left:3px;}
+    .nav-links{display:flex;gap:28px;align-items:center;}
+    .nav-links a{font-size:.87rem;font-weight:500;color:var(--muted);position:relative;padding-bottom:4px;transition:color var(--tr);}
+    .nav-links a::after{content:'';position:absolute;bottom:0;left:0;width:0;height:2px;background:var(--accent);border-radius:2px;transition:width var(--tr);}
+    .nav-links a:hover,.nav-links a.active{color:var(--white);}
+    .nav-links a:hover::after,.nav-links a.active::after{width:100%;}
+    .nav-right{display:flex;align-items:center;gap:12px;}
+    .cart-btn{position:relative;background:rgba(0,229,255,.08);border:1px solid var(--border);color:var(--white);border-radius:8px;padding:9px 18px;font-size:.85rem;font-weight:600;display:flex;align-items:center;gap:8px;transition:all var(--tr);}
+    .cart-btn:hover{background:rgba(0,229,255,.15);border-color:var(--accent);}
+    .cart-count{position:absolute;top:-6px;right:-6px;background:var(--accent);color:var(--navy);width:18px;height:18px;border-radius:50%;font-size:.65rem;font-weight:800;display:flex;align-items:center;justify-content:center;}
+    .hamburger{display:none;flex-direction:column;gap:5px;background:none;border:none;padding:4px;}
+    .hamburger span{display:block;width:24px;height:2px;background:var(--white);border-radius:2px;transition:all var(--tr);}
+    .hamburger.open span:nth-child(1){transform:rotate(45deg) translate(5px,5px);}
+    .hamburger.open span:nth-child(2){opacity:0;}
+    .hamburger.open span:nth-child(3){transform:rotate(-45deg) translate(5px,-5px);}
+    .mobile-menu{display:none;position:fixed;top:70px;left:0;right:0;background:rgba(6,11,32,.98);backdrop-filter:blur(22px);padding:24px 24px 32px;z-index:999;border-bottom:1px solid var(--border);flex-direction:column;gap:4px;}
+    .mobile-menu.open{display:flex;}
+    .mobile-menu a{padding:12px 16px;border-radius:8px;color:var(--muted);font-size:.95rem;font-weight:500;transition:all var(--tr);}
+    .mobile-menu a:hover{background:rgba(0,229,255,.08);color:var(--white);}
+
+    /* ── HERO ── */
+    .academy-hero{min-height:100vh;display:flex;align-items:center;padding:100px 0 60px;position:relative;overflow:hidden;}
+    .hero-bg{position:absolute;inset:0;z-index:0;
+      background:radial-gradient(ellipse 70% 60% at 75% 45%,rgba(179,136,255,.08) 0%,transparent 65%),
+        radial-gradient(ellipse 50% 50% at 15% 80%,rgba(0,229,255,.06) 0%,transparent 60%),
+        linear-gradient(160deg,#0c1035 0%,#060b20 100%);}
+    .hero-grid{position:absolute;inset:0;z-index:0;
+      background-image:linear-gradient(rgba(179,136,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(179,136,255,.04) 1px,transparent 1px);
+      background-size:60px 60px;
+      mask-image:radial-gradient(ellipse 90% 90% at 50% 50%,black 0%,transparent 100%);
+      -webkit-mask-image:radial-gradient(ellipse 90% 90% at 50% 50%,black 0%,transparent 100%);}
+    .hero-inner{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;width:100%;max-width:1200px;margin:0 auto;padding:0 24px;}
+    .hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(179,136,255,.1);border:1px solid rgba(179,136,255,.2);border-radius:100px;padding:6px 16px;font-size:.75rem;font-weight:600;color:var(--purple);letter-spacing:.5px;margin-bottom:24px;}
+    .hero-badge .pulse{width:7px;height:7px;background:var(--purple);border-radius:50%;animation:pulse 2s infinite;}
+    @keyframes pulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.5;transform:scale(1.5);}}
+    .hero-title{font-family:var(--font-d);font-size:clamp(2.6rem,4.5vw,4.2rem);font-weight:800;line-height:1.07;letter-spacing:-1.5px;margin-bottom:20px;}
+    .hero-title em{font-style:normal;color:var(--purple);}
+    .hero-title span{color:var(--accent);}
+    .hero-sub{font-size:1.02rem;color:var(--muted);line-height:1.75;margin-bottom:36px;max-width:480px;font-weight:300;}
+    .hero-btns{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:48px;}
+    .hero-stats{display:flex;gap:36px;padding-top:36px;border-top:1px solid var(--border);flex-wrap:wrap;}
+    .stat-num{font-family:var(--font-d);font-size:2rem;font-weight:800;}
+    .stat-num .accent{color:var(--accent);}
+    .stat-num .purple{color:var(--purple);}
+    .stat-label{font-size:.73rem;color:var(--muted);margin-top:2px;}
+
+    /* Hero visual */
+    .hero-visual{display:flex;flex-direction:column;gap:14px;}
+    .course-preview-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px 20px;display:flex;align-items:center;gap:14px;transition:all var(--tr);animation:floatCard 4s ease-in-out infinite;}
+    .course-preview-card:nth-child(2){animation-delay:.8s;}
+    .course-preview-card:nth-child(3){animation-delay:1.6s;}
+    @keyframes floatCard{0%,100%{transform:translateY(0);}50%{transform:translateY(-6px);}}
+    .cp-icon{width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;flex-shrink:0;}
+    .cp-info h4{font-size:.9rem;font-weight:600;margin-bottom:2px;}
+    .cp-info p{font-size:.74rem;color:var(--muted);}
+    .cp-badge{margin-left:auto;font-size:.68rem;font-weight:700;padding:4px 10px;border-radius:100px;}
+
+    /* ── STATS STRIP ── */
+    .stats-strip{background:var(--navy);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:36px 0;}
+    .stats-inner{display:flex;justify-content:space-around;align-items:center;flex-wrap:wrap;gap:24px;}
+    .strip-stat{text-align:center;}
+    .strip-stat .big{font-family:var(--font-d);font-size:2.4rem;font-weight:800;color:var(--accent);}
+    .strip-stat p{font-size:.8rem;color:var(--muted);margin-top:4px;}
+
+    /* ── ABOUT ACADEMY ── */
+    .about-section{padding:100px 0;background:linear-gradient(180deg,var(--deep) 0%,var(--navy) 100%);}
+    .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center;}
+    .about-visual-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+    .av-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:22px;transition:all var(--tr);}
+    .av-card:hover{transform:translateY(-3px);border-color:rgba(179,136,255,.3);}
+    .av-card.big{grid-column:span 2;background:linear-gradient(135deg,#101a42,#0a1030);}
+    .av-card .icon{font-size:2rem;margin-bottom:12px;}
+    .av-card h3{font-family:var(--font-d);font-weight:700;font-size:1rem;margin-bottom:8px;}
+    .av-card p{font-size:.82rem;color:var(--muted);line-height:1.6;}
+    .av-card .av-num{font-family:var(--font-d);font-size:1.6rem;font-weight:800;color:var(--purple);}
+
+    /* ── COURSES ── */
+    .courses-section{padding:100px 0;background:var(--navy);}
+    .courses-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+    .course-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;transition:all var(--tr);display:flex;flex-direction:column;}
+    .course-card:hover{transform:translateY(-5px);box-shadow:0 24px 50px rgba(0,0,0,.45);border-color:rgba(179,136,255,.3);}
+    .course-header{height:140px;display:flex;align-items:center;justify-content:center;font-size:3.5rem;position:relative;border-bottom:1px solid var(--border);}
+    .course-tag{position:absolute;top:12px;left:12px;font-size:.68rem;font-weight:700;padding:4px 10px;border-radius:100px;letter-spacing:.5px;}
+    .tag-beginner{background:rgba(0,230,118,.12);color:var(--green);border:1px solid rgba(0,230,118,.25);}
+    .tag-intermediate{background:rgba(0,229,255,.12);color:var(--accent);border:1px solid rgba(0,229,255,.25);}
+    .tag-advanced{background:rgba(179,136,255,.12);color:var(--purple);border:1px solid rgba(179,136,255,.25);}
+    .tag-professional{background:rgba(245,197,66,.12);color:var(--gold);border:1px solid rgba(245,197,66,.25);}
+    .course-body{padding:22px;flex:1;display:flex;flex-direction:column;}
+    .course-cat{font-size:.68rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--purple);margin-bottom:8px;}
+    .course-body h3{font-family:var(--font-d);font-weight:700;font-size:1.05rem;margin-bottom:8px;line-height:1.3;}
+    .course-body p{font-size:.82rem;color:var(--muted);line-height:1.6;margin-bottom:16px;flex:1;}
+    .course-meta{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:16px;}
+    .meta-item{font-size:.72rem;color:var(--muted);display:flex;align-items:center;gap:4px;}
+    .course-footer{display:flex;align-items:center;justify-content:space-between;margin-top:auto;}
+    .course-price{font-family:var(--font-d);font-weight:800;font-size:1.05rem;color:var(--gold);}
+    .enroll-btn{background:rgba(179,136,255,.1);border:1px solid rgba(179,136,255,.2);color:var(--purple);border-radius:7px;padding:7px 14px;font-size:.76rem;font-weight:700;transition:all var(--tr);}
+    .enroll-btn:hover{background:var(--purple);color:var(--navy);border-color:var(--purple);}
+
+    /* ── LEARNING PATH ── */
+    .path-section{padding:100px 0;background:linear-gradient(180deg,var(--navy) 0%,var(--deep) 100%);}
+    .path-inner{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:start;}
+    .path-step{display:flex;gap:18px;margin-bottom:28px;padding:22px;background:var(--card);border:1px solid var(--border);border-radius:12px;transition:all var(--tr);}
+    .path-step:hover{border-color:rgba(179,136,255,.3);}
+    .path-num{min-width:38px;height:38px;border-radius:50%;background:rgba(179,136,255,.12);border:1px solid rgba(179,136,255,.2);display:flex;align-items:center;justify-content:center;font-family:var(--font-d);font-weight:700;font-size:.82rem;color:var(--purple);}
+    .path-body h4{font-size:.95rem;font-weight:600;margin-bottom:5px;}
+    .path-body p{font-size:.82rem;color:var(--muted);line-height:1.55;}
+
+    /* ── TESTIMONIALS ── */
+    .testi-section{padding:100px 0;background:var(--deep);}
+    .testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+    .testi-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:28px;transition:all var(--tr);}
+    .testi-card:hover{border-color:rgba(179,136,255,.25);transform:translateY(-3px);}
+    .stars{color:var(--gold);font-size:.85rem;margin-bottom:14px;letter-spacing:2px;}
+    .testi-card blockquote{font-size:.875rem;color:var(--muted);line-height:1.75;margin-bottom:20px;font-style:italic;}
+    .testi-author{display:flex;align-items:center;gap:12px;}
+    .avatar{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.88rem;background:rgba(179,136,255,.12);color:var(--purple);flex-shrink:0;}
+    .author-name{font-weight:600;font-size:.88rem;}
+    .author-role{font-size:.73rem;color:var(--muted);}
+    .graduate-badge{font-size:.65rem;background:rgba(0,230,118,.1);color:var(--green);border:1px solid rgba(0,230,118,.2);border-radius:100px;padding:2px 8px;margin-left:6px;font-weight:600;}
+
+    /* ── ENROLLMENT FORM ── */
+    .enroll-section{padding:100px 0;background:var(--navy);}
+    .enroll-inner{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start;}
+    .enroll-info h2{font-family:var(--font-d);font-size:clamp(1.8rem,2.8vw,2.4rem);font-weight:800;margin-bottom:16px;line-height:1.2;}
+    .enroll-info p{color:var(--muted);line-height:1.75;margin-bottom:28px;}
+    .benefit-item{display:flex;gap:12px;align-items:flex-start;margin-bottom:18px;}
+    .benefit-icon{width:36px;height:36px;background:rgba(179,136,255,.1);border:1px solid rgba(179,136,255,.15);border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:.95rem;flex-shrink:0;}
+    .benefit-text h4{font-size:.88rem;font-weight:600;margin-bottom:3px;}
+    .benefit-text p{font-size:.8rem;color:var(--muted);}
+    .contact-strip{display:flex;flex-direction:column;gap:12px;margin-top:32px;padding:20px;background:rgba(179,136,255,.05);border:1px solid rgba(179,136,255,.1);border-radius:12px;}
+    .contact-item{display:flex;gap:10px;align-items:center;font-size:.85rem;}
+    .contact-item .ci{font-size:1.1rem;}
+    .contact-item a{color:var(--accent);}
+    .enroll-form{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:36px;}
+    .form-heading{font-family:var(--font-d);font-weight:700;font-size:1.2rem;margin-bottom:24px;display:flex;align-items:center;gap:10px;}
+    .form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+    .form-group{margin-bottom:14px;}
+    .form-group label{display:block;font-size:.74rem;color:var(--muted);margin-bottom:6px;font-weight:500;}
+    .form-group input,.form-group select,.form-group textarea{width:100%;background:rgba(255,255,255,.05);border:1px solid var(--border);border-radius:8px;padding:11px 14px;color:var(--white);font-size:.88rem;font-family:var(--font-b);outline:none;transition:border-color .2s;}
+    .form-group input:focus,.form-group select:focus{border-color:var(--purple);}
+    .form-group select option{background:var(--card);}
+    .form-group select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%238892b0' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;}
+    .form-error{color:#ff5252;font-size:.73rem;margin-top:4px;display:none;}
+    .form-group.error input,.form-group.error select{border-color:#ff5252;}
+    .form-group.error .form-error{display:block;}
+    .submit-btn{width:100%;background:var(--purple);color:var(--navy);border:none;border-radius:8px;padding:14px;font-weight:700;font-size:.98rem;margin-top:8px;transition:all .25s;display:flex;align-items:center;justify-content:center;gap:8px;}
+    .submit-btn:hover{box-shadow:0 14px 32px rgba(179,136,255,.4);transform:translateY(-1px);}
+    .submit-btn:disabled{opacity:.6;cursor:not-allowed;transform:none;}
+
+    /* ── FAQ ── */
+    .faq-section{padding:80px 0;background:linear-gradient(180deg,var(--navy) 0%,var(--deep) 100%);}
+    .faq-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:900px;margin:0 auto;}
+    .faq-item{background:var(--card);border:1px solid var(--border);border-radius:12px;overflow:hidden;}
+    .faq-q{width:100%;display:flex;justify-content:space-between;align-items:center;padding:16px 20px;background:none;border:none;color:var(--white);font-size:.9rem;font-weight:600;font-family:var(--font-b);text-align:left;gap:12px;cursor:pointer;transition:background .2s;}
+    .faq-q:hover{background:rgba(0,229,255,.04);}
+    .faq-q .arrow{color:var(--accent);font-size:.9rem;transition:transform .3s;flex-shrink:0;}
+    .faq-item.open .faq-q .arrow{transform:rotate(180deg);}
+    .faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease;}
+    .faq-item.open .faq-a{max-height:200px;}
+    .faq-a p{padding:0 20px 16px;font-size:.83rem;color:var(--muted);line-height:1.65;}
+
+    /* ── CTA BANNER ── */
+    .cta-section{padding:0 0 80px;background:var(--deep);}
+    .cta-inner{background:linear-gradient(135deg,rgba(179,136,255,.1) 0%,rgba(179,136,255,.03) 100%);border:1px solid rgba(179,136,255,.2);border-radius:24px;padding:56px 48px;display:flex;align-items:center;justify-content:space-between;gap:32px;position:relative;overflow:hidden;}
+    .cta-inner::before{content:'';position:absolute;width:400px;height:400px;border-radius:50%;right:-100px;top:-100px;background:radial-gradient(circle,rgba(179,136,255,.08) 0%,transparent 70%);}
+    .cta-text h2{font-family:var(--font-d);font-size:clamp(1.6rem,2.5vw,2.2rem);font-weight:800;margin-bottom:8px;}
+    .cta-text p{color:var(--muted);font-size:.95rem;}
+
+    /* ── FOOTER ── */
+    footer{background:var(--deep);border-top:1px solid var(--border);padding:64px 0 28px;}
+    .footer-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;margin-bottom:52px;}
+    .footer-brand p{color:var(--muted);font-size:.84rem;line-height:1.75;margin:14px 0 22px;max-width:280px;}
+    .social-links{display:flex;gap:10px;}
+    .social-btn{width:38px;height:38px;border-radius:9px;background:rgba(255,255,255,.05);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:.85rem;color:var(--muted);transition:all var(--tr);}
+    .social-btn:hover{background:rgba(179,136,255,.1);border-color:var(--purple);color:var(--purple);transform:translateY(-2px);}
+    .footer-col h4{font-family:var(--font-d);font-weight:700;font-size:.88rem;margin-bottom:18px;}
+    .footer-col a{display:block;color:var(--muted);font-size:.83rem;margin-bottom:11px;transition:color var(--tr);}
+    .footer-col a:hover{color:var(--purple);padding-left:4px;}
+    .footer-bottom{display:flex;align-items:center;justify-content:space-between;padding-top:28px;border-top:1px solid var(--border);flex-wrap:wrap;gap:12px;}
+    .footer-bottom p{font-size:.78rem;color:var(--muted);}
+    .footer-heart span{color:var(--accent);}
+
+    /* TOAST */
+    #toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(12px);background:var(--card);border:1px solid var(--border);border-radius:10px;padding:12px 22px;display:flex;align-items:center;gap:10px;font-size:.875rem;font-weight:500;z-index:3000;opacity:0;transition:all .35s;pointer-events:none;white-space:nowrap;box-shadow:0 16px 40px rgba(0,0,0,.5);}
+    #toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+    /* RESPONSIVE */
+    @media(max-width:1024px){
+      .courses-grid{grid-template-columns:repeat(2,1fr);}
+      .about-grid,.path-inner,.enroll-inner{grid-template-columns:1fr;}
+      .footer-top{grid-template-columns:1fr 1fr;gap:36px;}
+      .hero-inner{grid-template-columns:1fr;}
+      .hero-visual{display:none;}
+      .testi-grid{grid-template-columns:repeat(2,1fr);}
+      .faq-grid{grid-template-columns:1fr;}
+      .cta-inner{flex-direction:column;text-align:center;}
+    }
+    @media(max-width:768px){
+      #navbar{padding:0 20px;}
+      .nav-links{display:none;}
+      .hamburger{display:flex;}
+      .courses-grid{grid-template-columns:1fr;}
+      .testi-grid{grid-template-columns:1fr;}
+      .footer-top{grid-template-columns:1fr 1fr;}
+      .stats-inner{gap:16px;}
+      .form-row{grid-template-columns:1fr;}
+      .about-visual-grid{grid-template-columns:1fr;}
+      .av-card.big{grid-column:span 1;}
+    }
+    @media(max-width:480px){
+      .footer-top{grid-template-columns:1fr;}
+      .hero-stats{flex-wrap:wrap;gap:20px;}
+      .hero-btns{flex-direction:column;}
+      .hero-btns .btn{width:100%;justify-content:center;}
+    }
+  </style>
+</head>
+<body>
+
+<div id="toast"><span id="ti"></span><span id="tm"></span></div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="logo">Web<span>muster</span><sub>Academy</sub></a>
+    <ul class="nav-links">
+      <li><a href="index.html">← Main Site</a></li>
+      <li><a href="#courses" class="active">Courses</a></li>
+      <li><a href="#about-academy">About</a></li>
+      <li><a href="#enroll">Enrol Now</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+    <div class="nav-right">
+      <a href="checkout.html" class="cart-btn" style="text-decoration:none">🛒 Cart <span id="cart-badge" class="cart-count" style="display:none">0</span></a>
+      <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<div id="mobile-menu" class="mobile-menu">
+  <a href="index.html">🏠 Main Site</a>
+  <a href="#courses">📚 Courses</a>
+  <a href="#about-academy">🎓 About Academy</a>
+  <a href="#enroll">✍️ Enrol Now</a>
+  <a href="index.html#contact">📞 Contact</a>
+</div>
+
+<!-- ══════════════════════════════════ HERO ══ -->
+<section class="academy-hero" id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-inner">
+    <div>
+      <div class="hero-badge reveal"><span class="pulse"></span>Nigeria's #1 Digital Skills Academy</div>
+      <h1 class="hero-title reveal">Learn the Skills That<br/><em>Power</em> the <span>Digital World</span></h1>
+      <p class="hero-sub reveal">Webmuster Academy has trained 2,000+ students in web development, UI/UX design, digital marketing and IT skills. From beginner to job-ready — we take you all the way.</p>
+      <div class="hero-btns reveal">
+        <a href="#courses" class="btn btn-primary" style="background:var(--purple)">📚 Browse Courses</a>
+        <a href="#enroll" class="btn btn-outline" style="border-color:rgba(179,136,255,.4);color:var(--white)">✍️ Enrol Today</a>
+      </div>
+      <div class="hero-stats reveal">
+        <div><div class="stat-num"><span data-count="2000" class="purple">0</span><span class="purple">+</span></div><div class="stat-label">Students Trained</div></div>
+        <div><div class="stat-num"><span data-count="18" class="accent">0</span><span class="accent">+</span></div><div class="stat-label">Courses Offered</div></div>
+        <div><div class="stat-num"><span data-count="94" class="purple">0</span><span class="purple">%</span></div><div class="stat-label">Job Placement Rate</div></div>
+        <div><div class="stat-num"><span data-count="5" class="accent">0</span><span class="accent">yrs</span></div><div class="stat-label">Training Students</div></div>
+      </div>
+    </div>
+    <div class="hero-visual reveal">
+      <div class="course-preview-card">
+        <div class="cp-icon" style="background:rgba(0,229,255,.1)">💻</div>
+        <div class="cp-info"><h4>Web Development</h4><p>HTML, CSS, JS, PHP, React</p></div>
+        <span class="cp-badge" style="background:rgba(0,230,118,.1);color:var(--green);border:1px solid rgba(0,230,118,.2)">⭐ 4.9</span>
+      </div>
+      <div class="course-preview-card">
+        <div class="cp-icon" style="background:rgba(179,136,255,.1)">🎨</div>
+        <div class="cp-info"><h4>UI/UX Design</h4><p>Figma, Prototyping, Research</p></div>
+        <span class="cp-badge" style="background:rgba(179,136,255,.1);color:var(--purple);border:1px solid rgba(179,136,255,.2)">HOT 🔥</span>
+      </div>
+      <div class="course-preview-card">
+        <div class="cp-icon" style="background:rgba(245,197,66,.1)">📈</div>
+        <div class="cp-info"><h4>Digital Marketing</h4><p>SEO, Social Media, Ads</p></div>
+        <span class="cp-badge" style="background:rgba(245,197,66,.1);color:var(--gold);border:1px solid rgba(245,197,66,.2)">NEW ✨</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════ STATS STRIP ══ -->
+<div class="stats-strip">
+  <div class="container">
+    <div class="stats-inner">
+      <div class="strip-stat reveal"><div class="big" data-count="2000">0+</div><p>Graduates placed in tech jobs</p></div>
+      <div class="strip-stat reveal"><div class="big" data-count="18">0+</div><p>Industry-relevant courses</p></div>
+      <div class="strip-stat reveal"><div class="big" data-count="50">0+</div><p>Expert instructors & mentors</p></div>
+      <div class="strip-stat reveal"><div class="big" data-count="94">0%</div><p>Student satisfaction rate</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════ ABOUT ACADEMY ══ -->
+<section class="about-section" id="about-academy">
+  <div class="container">
+    <div class="about-grid">
+      <div class="reveal">
+        <span class="section-label">Our Story</span>
+        <h2 class="section-title">We Have Built Careers for Over 2,000 Students Across Nigeria</h2>
+        <p style="color:var(--muted);line-height:1.8;font-size:.95rem;margin-bottom:16px;">
+          Webmuster Academy was born from a simple observation: Nigeria has an enormous pool of talented young people but very few quality, affordable paths into the digital economy. Since 2019, we have been closing that gap.
+        </p>
+        <p style="color:var(--muted);line-height:1.8;font-size:.95rem;margin-bottom:16px;">
+          Our students have gone on to work at local and international tech companies, launch their own startups, and freelance for clients across Africa, Europe and the United States. Many have secured full-time web development, design and digital marketing roles within 3–6 months of completing their courses.
+        </p>
+        <p style="color:var(--muted);line-height:1.8;font-size:.95rem;margin-bottom:32px;">
+          We teach with real projects, real tools, and real-world scenarios — not just theory. Every course ends with a portfolio-ready capstone project that students can show to employers.
+        </p>
+        <div style="display:flex;gap:14px;flex-wrap:wrap;">
+          <a href="#courses" class="btn btn-primary" style="background:var(--purple)">View All Courses</a>
+          <a href="#enroll" class="btn btn-outline" style="border-color:rgba(179,136,255,.3)">Enrol Now</a>
+        </div>
+      </div>
+      <div class="about-visual-grid reveal">
+        <div class="av-card big">
+          <div class="icon">🏆</div>
+          <div class="av-num">2,000+</div>
+          <h3>Students Successfully Trained</h3>
+          <p>From all over Nigeria — Lagos, Abuja, Port Harcourt, Kano, and beyond — our alumni are building the digital future of Africa.</p>
+        </div>
+        <div class="av-card">
+          <div class="icon">💼</div>
+          <div class="av-num" style="color:var(--accent)">94%</div>
+          <h3>Job Placement</h3>
+          <p>Of graduates employed or freelancing within 6 months.</p>
+        </div>
+        <div class="av-card">
+          <div class="icon">🎓</div>
+          <div class="av-num" style="color:var(--gold)">18+</div>
+          <h3>Courses</h3>
+          <p>Covering web dev, design, marketing, data, and more.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════ COURSES ══ -->
+<section class="courses-section" id="courses">
+  <div class="container">
+    <span class="section-label reveal">What We Teach</span>
+    <h2 class="section-title reveal">Our Courses</h2>
+    <p class="section-desc reveal">Practical, project-based courses designed for the Nigerian tech market and global remote work opportunities.</p>
+
+    <div class="courses-grid">
+
+      <!-- COURSE 1 -->
+      <div class="course-card reveal">
+        <div class="course-header" style="background:rgba(0,229,255,.05)">
+          💻
+          <span class="course-tag tag-beginner">Beginner</span>
+        </div>
+        <div class="course-body">
+          <div class="course-cat">Web Development</div>
+          <h3>HTML, CSS & JavaScript Fundamentals</h3>
+          <p>The perfect starting point. Learn to build modern websites from scratch using industry-standard tools. Build 5 real projects by the end.</p>
+          <div class="course-meta">
+            <span class="meta-item">⏱ 8 Weeks</span>
+            <span class="meta-item">👤 Online + Physical</span>
+            <span class="meta-item">📜 Certificate</span>
+          </div>
+          <div class="course-footer">
+            <div class="course-price">₦45,000</div>
+            <button class="enroll-btn" onclick="enrollAndPay('HTML, CSS & JavaScript Fundamentals', 45000, this)">Enrol →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- COURSE 2 -->
+      <div class="course-card reveal">
+        <div class="course-header" style="background:rgba(179,136,255,.05)">
+          ⚛️
+          <span class="course-tag tag-intermediate">Intermediate</span>
+        </div>
+        <div class="course-body">
+          <div class="course-cat">Web Development</div>
+          <h3>React.js & Modern Frontend Development</h3>
+          <p>Master React, component architecture, hooks, state management, and API integration. Build production-ready SPAs and web apps.</p>
+          <div class="course-meta">
+            <span class="meta-item">⏱ 10 Weeks</span>
+            <span class="meta-item">👤 Online + Physical</span>
+            <span class="meta-item">📜 Certificate</span>
+          </div>
+          <div class="course-footer">
+            <div class="course-price">₦65,000</div>
+            <button class="enroll-btn" onclick="enrollAndPay('React.js & Modern Frontend Development', 65000, this)">Enrol →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- COURSE 3 -->
+      <div class="course-card reveal">
+        <div class="course-header" style="background:rgba(0,229,255,.05)">
+          🐘
+          <span class="course-tag tag-intermediate">Intermediate</span>
+        </div>
+        <div class="course-body">
+          <div class="course-cat">Web Development</div>
+          <h3>PHP & MySQL Backend Development</h3>
+          <p>Build powerful server-side applications with PHP and MySQL. Learn REST APIs, authentication, databases and WordPress custom development.</p>
+          <div class="course-meta">
+            <span class="meta-item">⏱ 10 Weeks</span>
+            <span class="meta-item">👤 Online + Physical</span>
+            <span class="meta-item">📜 Certificate</span>
+          </div>
+          <div class="course-footer">
+            <div class="course-price">₦60,000</div>
+            <button class="enroll-btn" onclick="enrollAndPay('PHP & MySQL Backend Development', 60000, this)">Enrol →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- COURSE 4 -->
+      <div class="course-card reveal">
+        <div class="course-header" style="background:rgba(179,136,255,.06)">
+          🎨
+          <span class="course-tag tag-beginner">Beginner</span>
+        </div>
+        <div class="course-body">
+          <div class="course-cat">UI/UX Design</div>
+          <h3>UI/UX Design with Figma</h3>
+          <p>Learn user research, wireframing, prototyping, and design systems with Figma. Graduate with a complete design portfolio ready for clients.</p>
+          <div class="course-meta">
+            <span class="meta-item">⏱ 8 Weeks</span>
+            <span class="meta-item">👤 Online + Physical</span>
+            <span class="meta-item">📜 Certificate</span>
+          </div>
+          <div class="course-footer">
+            <div class="course-price">₦50,000</div>
+            <button class="enroll-btn" onclick="enrollAndPay('UI/UX Design with Figma', 50000, this)">Enrol →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- COURSE 5 -->
+      <div class="course-card reveal">
+        <div class="course-header" style="background:rgba(245,197,66,.05)">
+          📈
+          <span class="course-tag tag-beginner">Beginner</span>
+        </div>
+        <div class="course-body">
+          <div class="course-cat">Digital Marketing</div>
+          <h3>Digital Marketing & Social Media</h3>
+          <p>Master SEO, Google Ads, Facebook/Instagram advertising, content marketing, email campaigns, and analytics. Get certified by Google.</p>
+          <div class="course-meta">
+            <span class="meta-item">⏱ 6 Weeks</span>
+            <span class="meta-item">👤 Online + Physical</span>
+            <span class="meta-item">📜 Certificate</span>
+          </div>
+          <div class="course-footer">
+            <div class="course-price">₦40,000</div>
+            <button class="enroll-btn" onclick="enrollAndPay('Digital Marketing & Social Media', 40000, this)">Enrol →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- COURSE 6 -->
+      <div class="course-card reveal">
+        <div class="course-header" style="background:rgba(0,229,255,.05)">
+          🌐
+          <span class="course-tag tag-beginner">Beginner</span>
+        </div>
+        <div class="course-body">
+          <div class="course-cat">Web Development</div>
+          <h3>WordPress Website Development</h3>
+          <p>Build beautiful, functional WordPress websites for businesses. Learn themes, plugins, WooCommerce, SEO, and client management.</p>
+          <div class="course-meta">
+            <span class="meta-item">⏱ 5 Weeks</span>
+            <span class="meta-item">👤 Online + Physical</span>
+            <span class="meta-item">📜 Certificate</span>
+          </div>
+          <div class="course-footer">
+            <div class="course-price">₦35,000</div>
+            <button class="enroll-btn" onclick="enrollAndPay('WordPress Website Development', 35000, this)">Enrol →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- COURSE 7 -->
+      <div class="course-card reveal">
+        <div class="course-header" style="background:rgba(0,230,118,.05)">
+          📊
+          <span class="course-tag tag-intermediate">Intermediate</span>
+        </div>
+        <div class="course-body">
+          <div class="course-cat">Data & Analytics</div>
+          <h3>Data Analysis with Python & Excel</h3>
+          <p>Learn pandas, matplotlib, Power BI, and Excel for business data analysis. Analyse real datasets and create dashboards employers love.</p>
+          <div class="course-meta">
+            <span class="meta-item">⏱ 10 Weeks</span>
+            <span class="meta-item">👤 Online</span>
+            <span class="meta-item">📜 Certificate</span>
+          </div>
+          <div class="course-footer">
+            <div class="course-price">₦55,000</div>
+            <button class="enroll-btn" onclick="enrollAndPay('Data Analysis with Python & Excel', 55000, this)">Enrol →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- COURSE 8 -->
+      <div class="course-card reveal">
+        <div class="course-header" style="background:rgba(255,152,0,.05)">
+          🔐
+          <span class="course-tag tag-advanced">Advanced</span>
+        </div>
+        <div class="course-body">
+          <div class="course-cat">Cybersecurity</div>
+          <h3>Cybersecurity Fundamentals & Ethical Hacking</h3>
+          <p>Learn network security, penetration testing, vulnerability assessment, and incident response. Prepare for CompTIA Security+ certification.</p>
+          <div class="course-meta">
+            <span class="meta-item">⏱ 12 Weeks</span>
+            <span class="meta-item">👤 Physical + Online</span>
+            <span class="meta-item">📜 Certificate</span>
+          </div>
+          <div class="course-footer">
+            <div class="course-price">₦80,000</div>
+            <button class="enroll-btn" onclick="enrollAndPay('Cybersecurity Fundamentals & Ethical Hacking', 80000, this)">Enrol →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- COURSE 9 -->
+      <div class="course-card reveal">
+        <div class="course-header" style="background:rgba(179,136,255,.05)">
+          🤖
+          <span class="course-tag tag-advanced">Advanced</span>
+        </div>
+        <div class="course-body">
+          <div class="course-cat">Artificial Intelligence</div>
+          <h3>AI & Machine Learning with Python</h3>
+          <p>Build ML models, use TensorFlow, work with real datasets, and understand how AI powers modern applications. The course of the future.</p>
+          <div class="course-meta">
+            <span class="meta-item">⏱ 14 Weeks</span>
+            <span class="meta-item">👤 Online</span>
+            <span class="meta-item">📜 Certificate</span>
+          </div>
+          <div class="course-footer">
+            <div class="course-price">₦90,000</div>
+            <button class="enroll-btn" onclick="enrollAndPay('AI & Machine Learning with Python', 90000, this)">Enrol →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- COURSE 10 -->
+      <div class="course-card reveal">
+        <div class="course-header" style="background:rgba(0,229,255,.05)">
+          📱
+          <span class="course-tag tag-intermediate">Intermediate</span>
+        </div>
+        <div class="course-body">
+          <div class="course-cat">Mobile Development</div>
+          <h3>Mobile App Development with Flutter</h3>
+          <p>Build cross-platform iOS & Android apps with Flutter and Dart. Connect to Firebase, integrate Paystack, deploy to app stores.</p>
+          <div class="course-meta">
+            <span class="meta-item">⏱ 12 Weeks</span>
+            <span class="meta-item">👤 Online + Physical</span>
+            <span class="meta-item">📜 Certificate</span>
+          </div>
+          <div class="course-footer">
+            <div class="course-price">₦75,000</div>
+            <button class="enroll-btn" onclick="enrollAndPay('Mobile App Development with Flutter', 75000, this)">Enrol →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- COURSE 11 -->
+      <div class="course-card reveal">
+        <div class="course-header" style="background:rgba(245,197,66,.05)">
+          ☁️
+          <span class="course-tag tag-professional">Professional</span>
+        </div>
+        <div class="course-body">
+          <div class="course-cat">Cloud & DevOps</div>
+          <h3>Cloud Computing & DevOps (AWS/Azure)</h3>
+          <p>Learn cloud architecture, deployment pipelines, Docker, CI/CD, and infrastructure as code. Prepare for AWS or Azure certification.</p>
+          <div class="course-meta">
+            <span class="meta-item">⏱ 12 Weeks</span>
+            <span class="meta-item">👤 Online</span>
+            <span class="meta-item">📜 Certificate</span>
+          </div>
+          <div class="course-footer">
+            <div class="course-price">₦85,000</div>
+            <button class="enroll-btn" onclick="enrollAndPay('Cloud Computing & DevOps', 85000, this)">Enrol →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- COURSE 12 -->
+      <div class="course-card reveal">
+        <div class="course-header" style="background:rgba(0,230,118,.05)">
+          🎬
+          <span class="course-tag tag-beginner">Beginner</span>
+        </div>
+        <div class="course-body">
+          <div class="course-cat">Content Creation</div>
+          <h3>Video Editing & Content Creation</h3>
+          <p>Master Adobe Premiere Pro, After Effects, CapCut, and YouTube SEO. Build a monetisable content channel or freelance career.</p>
+          <div class="course-meta">
+            <span class="meta-item">⏱ 6 Weeks</span>
+            <span class="meta-item">👤 Online + Physical</span>
+            <span class="meta-item">📜 Certificate</span>
+          </div>
+          <div class="course-footer">
+            <div class="course-price">₦38,000</div>
+            <button class="enroll-btn" onclick="enrollAndPay('Video Editing & Content Creation', 38000, this)">Enrol + Pay →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- COURSE 13 — GRAPHICS & BRANDING -->
+      <div class="course-card reveal">
+        <div class="course-header" style="background:linear-gradient(135deg,rgba(245,197,66,.08),rgba(255,152,0,.05))">
+          🎭
+          <span class="course-tag tag-beginner">Beginner</span>
+        </div>
+        <div class="course-body">
+          <div class="course-cat">Design</div>
+          <h3>Graphics &amp; Branding Design</h3>
+          <p>Master Adobe Photoshop, Illustrator &amp; CorelDRAW. Create logos, brand identities, flyers, social media graphics and print materials clients will love.</p>
+          <div class="course-meta">
+            <span class="meta-item">⏱ 8 Weeks</span>
+            <span class="meta-item">👤 Online + Physical</span>
+            <span class="meta-item">📜 Certificate</span>
+          </div>
+          <div class="course-footer">
+            <div class="course-price">₦45,000</div>
+            <button class="enroll-btn" onclick="enrollAndPay('Graphics & Branding Design', 45000, this)">Enrol + Pay →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- COURSE 14 — NETWORKING -->
+      <div class="course-card reveal">
+        <div class="course-header" style="background:linear-gradient(135deg,rgba(0,229,255,.07),rgba(0,229,255,.03))">
+          🌐
+          <span class="course-tag tag-beginner">Beginner – Inter.</span>
+        </div>
+        <div class="course-body">
+          <div class="course-cat">IT / Networking</div>
+          <h3>Basic &amp; Intermediate Networking</h3>
+          <p>TCP/IP, LAN/WAN, routers, switches, VLANs, WiFi configuration and troubleshooting. Practical labs using real equipment. Prepares for CompTIA Network+.</p>
+          <div class="course-meta">
+            <span class="meta-item">⏱ 8 Weeks</span>
+            <span class="meta-item">👤 Online + Physical</span>
+            <span class="meta-item">📜 Certificate</span>
+          </div>
+          <div class="course-footer">
+            <div class="course-price">₦50,000</div>
+            <button class="enroll-btn" onclick="enrollAndPay('Basic & Intermediate Networking', 50000, this)">Enrol + Pay →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- COURSE 15 — HARDWARE -->
+      <div class="course-card reveal">
+        <div class="course-header" style="background:linear-gradient(135deg,rgba(0,230,118,.07),rgba(0,230,118,.03))">
+          🔧
+          <span class="course-tag tag-beginner">Beginner</span>
+        </div>
+        <div class="course-body">
+          <div class="course-cat">IT / Hardware</div>
+          <h3>Computer Hardware Maintenance &amp; Repair</h3>
+          <p>Hands-on PC assembly, component diagnosis, motherboard repair, RAM/SSD upgrades, OS installation and preventive maintenance. Launch your own repair business.</p>
+          <div class="course-meta">
+            <span class="meta-item">⏱ 6 Weeks</span>
+            <span class="meta-item">👤 Physical (Lagos)</span>
+            <span class="meta-item">📜 Certificate</span>
+          </div>
+          <div class="course-footer">
+            <div class="course-price">₦40,000</div>
+            <button class="enroll-btn" onclick="enrollAndPay('Computer Hardware Maintenance & Repair', 40000, this)">Enrol + Pay →</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════ LEARNING PATH ══ -->
+<section class="path-section" id="path">
+  <div class="container">
+    <div class="path-inner">
+      <div>
+        <span class="section-label reveal">How It Works</span>
+        <h2 class="section-title reveal">Your Learning Journey at Webmuster Academy</h2>
+        <p class="section-desc reveal" style="margin-bottom:0">From complete beginner to industry-ready professional in as little as 3–6 months.</p>
+      </div>
+      <div>
+        <div class="path-step reveal">
+          <div class="path-num">1</div>
+          <div class="path-body"><h4>Choose Your Course</h4><p>Browse our 18+ courses and pick the one that matches your goals and current skill level. Not sure? Contact us and we'll advise you for free.</p></div>
+        </div>
+        <div class="path-step reveal">
+          <div class="path-num">2</div>
+          <div class="path-body"><h4>Enrol & Pay</h4><p>Complete the enrolment form, pay via bank transfer or card, and receive your welcome package and class schedule within 24 hours.</p></div>
+        </div>
+        <div class="path-step reveal">
+          <div class="path-num">3</div>
+          <div class="path-body"><h4>Learn with Expert Instructors</h4><p>Attend online or physical classes taught by working professionals. Weekly live sessions, recordings, and a dedicated WhatsApp support group.</p></div>
+        </div>
+        <div class="path-step reveal">
+          <div class="path-num">4</div>
+          <div class="path-body"><h4>Build Your Portfolio</h4><p>Every course ends with a real-world capstone project you can show clients and employers. Graduate with proof of your skills.</p></div>
+        </div>
+        <div class="path-step reveal">
+          <div class="path-num">5</div>
+          <div class="path-body"><h4>Get Certified & Get Hired</h4><p>Receive your Webmuster Academy certificate. Access our job board, alumni network, and career coaching to land your first tech role.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════ TESTIMONIALS ══ -->
+<section class="testi-section" id="testimonials">
+  <div class="container">
+    <span class="section-label reveal">Student Reviews</span>
+    <h2 class="section-title reveal">What Our Graduates Say</h2>
+    <p class="section-desc reveal">Real stories from real students who transformed their careers through Webmuster Academy.</p>
+    <div class="testi-grid">
+      <div class="testi-card reveal">
+        <div class="stars">★★★★★</div>
+        <blockquote>"I had zero coding knowledge before Webmuster Academy. After 10 weeks on the React course, I landed a junior frontend developer role at a fintech company in Lagos. My salary tripled in 6 months."</blockquote>
+        <div class="testi-author">
+          <div class="avatar">EO</div>
+          <div>
+            <div class="author-name">Emeka Obi <span class="graduate-badge">Graduate</span></div>
+            <div class="author-role">Frontend Developer · Konga</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card reveal">
+        <div class="stars">★★★★★</div>
+        <blockquote>"The UI/UX Design course completely changed my career path. The Figma projects we built were so professional that I started getting freelance clients even before I graduated. Best investment I've ever made."</blockquote>
+        <div class="testi-author">
+          <div class="avatar">AN</div>
+          <div>
+            <div class="author-name">Amaka Nwosu <span class="graduate-badge">Graduate</span></div>
+            <div class="author-role">UI Designer · Flutterwave</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card reveal">
+        <div class="stars">★★★★★</div>
+        <blockquote>"I moved from civil engineering to software development through Webmuster. The PHP backend course taught me real skills that companies actually want. I now work remotely for a UK company from Abuja."</blockquote>
+        <div class="testi-author">
+          <div class="avatar">TB</div>
+          <div>
+            <div class="author-name">Tunde Bello <span class="graduate-badge">Graduate</span></div>
+            <div class="author-role">Backend Developer · Remote (UK)</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card reveal">
+        <div class="stars">★★★★★</div>
+        <blockquote>"The Digital Marketing course is packed with value. I ran my first Google Ads campaign for a client just 2 weeks after completing the course and generated 300% ROI. Webmuster is the real deal."</blockquote>
+        <div class="testi-author">
+          <div class="avatar">FK</div>
+          <div>
+            <div class="author-name">Fatimah Kabiru <span class="graduate-badge">Graduate</span></div>
+            <div class="author-role">Digital Marketer · Self-employed</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card reveal">
+        <div class="stars">★★★★★</div>
+        <blockquote>"I was a secondary school teacher who wanted a career change. The WordPress Development course was perfect — practical, clear, and fast. I now build websites for SMEs across Port Harcourt."</blockquote>
+        <div class="testi-author">
+          <div class="avatar">CU</div>
+          <div>
+            <div class="author-name">Chidi Uzoma <span class="graduate-badge">Graduate</span></div>
+            <div class="author-role">WordPress Developer · Freelance</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card reveal">
+        <div class="stars">★★★★★</div>
+        <blockquote>"The cybersecurity course is world-class. Our instructor has actual industry experience and the labs are hands-on. I passed my CompTIA Security+ exam on the first attempt. Webmuster Academy is exceptional."</blockquote>
+        <div class="testi-author">
+          <div class="avatar">MM</div>
+          <div>
+            <div class="author-name">Mohammed Musa <span class="graduate-badge">Graduate</span></div>
+            <div class="author-role">Security Analyst · MTN Nigeria</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════ ENROLMENT FORM ══ -->
+<section class="enroll-section" id="enroll">
+  <div class="container">
+    <div class="enroll-inner">
+      <div>
+        <span class="section-label reveal">Get Started</span>
+        <h2 class="enroll-info reveal" style="font-family:var(--font-d);font-size:clamp(1.8rem,2.8vw,2.4rem);font-weight:800;margin-bottom:16px;line-height:1.2;">Start Your Tech Career Journey Today</h2>
+        <p class="reveal" style="color:var(--muted);line-height:1.75;margin-bottom:28px;">Fill in the form and we'll contact you within 24 hours to confirm your enrolment, answer any questions, and get you started.</p>
+
+        <div class="benefit-item reveal">
+          <div class="benefit-icon">🎓</div>
+          <div class="benefit-text"><h4>Recognised Certificate</h4><p>Industry-respected Webmuster Academy certificate included with every course.</p></div>
+        </div>
+        <div class="benefit-item reveal">
+          <div class="benefit-icon">💼</div>
+          <div class="benefit-text"><h4>Career Support</h4><p>Job board access, CV review, and alumni network to help you land your first role.</p></div>
+        </div>
+        <div class="benefit-item reveal">
+          <div class="benefit-icon">📱</div>
+          <div class="benefit-text"><h4>WhatsApp Support Group</h4><p>24/7 support from instructors and fellow students throughout your course.</p></div>
+        </div>
+        <div class="benefit-item reveal">
+          <div class="benefit-icon">💰</div>
+          <div class="benefit-text"><h4>Flexible Payment</h4><p>Pay in full or spread the fee over 2 instalments. Bank transfer or card accepted.</p></div>
+        </div>
+
+        <div class="contact-strip reveal">
+          <div class="contact-item"><span class="ci">📞</span><span>08028878270 &nbsp;|&nbsp; 09022279548</span></div>
+          <div class="contact-item"><span class="ci">✉️</span><a href="mailto:webmuster@outlook.com" style="color:var(--accent)">webmuster@outlook.com</a></div>
+          <div class="contact-item"><span class="ci">📍</span><span>14 Admiralty Way, Lekki Phase 1, Lagos</span></div>
+        </div>
+      </div>
+
+      <div class="enroll-form reveal">
+        <div class="form-heading">✍️ Course Enquiry Form</div>
+        <p style="font-size:.8rem;color:var(--muted);margin-bottom:20px;line-height:1.6;">
+          Want to ask questions first? Fill this form and we'll call you within 24hrs.<br/>
+          <strong style="color:var(--purple)">Ready to pay now?</strong> Click <strong>"Enrol + Pay →"</strong> on any course above — it goes straight to checkout.
+        </p>
+        <form id="enroll-form" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label>First Name *</label>
+              <input type="text" id="e-fname" placeholder="Emeka" required/>
+              <span class="form-error">Required</span>
+            </div>
+            <div class="form-group">
+              <label>Last Name *</label>
+              <input type="text" id="e-lname" placeholder="Obi" required/>
+              <span class="form-error">Required</span>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Email Address *</label>
+            <input type="email" id="e-email" placeholder="emeka@email.com" required/>
+            <span class="form-error">Enter a valid email</span>
+          </div>
+          <div class="form-group">
+            <label>Phone / WhatsApp *</label>
+            <input type="tel" id="e-phone" placeholder="08028878270" required/>
+            <span class="form-error">Required</span>
+          </div>
+          <div class="form-group">
+            <label>Course of Interest *</label>
+            <select id="e-course" required>
+              <option value="" disabled selected>Select a course…</option>
+              <option>HTML, CSS & JavaScript Fundamentals</option>
+              <option>React.js & Modern Frontend Development</option>
+              <option>PHP & MySQL Backend Development</option>
+              <option>UI/UX Design with Figma</option>
+              <option>Digital Marketing & Social Media</option>
+              <option>WordPress Website Development</option>
+              <option>Data Analysis with Python & Excel</option>
+              <option>Cybersecurity Fundamentals & Ethical Hacking</option>
+              <option>AI & Machine Learning with Python</option>
+              <option>Mobile App Development with Flutter</option>
+              <option>Cloud Computing & DevOps</option>
+              <option>Video Editing & Content Creation</option>
+              <option>Graphics & Branding Design</option>
+              <option>Basic & Intermediate Networking</option>
+              <option>Computer Hardware Maintenance & Repair</option>
+            </select>
+            <span class="form-error">Please select a course</span>
+          </div>
+          <div class="form-group">
+            <label>Learning Mode</label>
+            <select id="e-mode">
+              <option>Online (via Zoom + WhatsApp)</option>
+              <option>Physical (Lagos – Lekki)</option>
+              <option>Both (Hybrid)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Current Skill Level</label>
+            <select id="e-level">
+              <option>Complete Beginner</option>
+              <option>Some Basic Knowledge</option>
+              <option>Intermediate</option>
+              <option>Advanced</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>How did you hear about us?</label>
+            <select id="e-source">
+              <option value="" disabled selected>Select…</option>
+              <option>Google Search</option>
+              <option>Social Media (Instagram/Twitter)</option>
+              <option>Referral from a Friend</option>
+              <option>Webmuster Main Website</option>
+              <option>WhatsApp Group</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <button type="submit" class="submit-btn" id="enroll-submit-btn">
+            📩 Send Enquiry →
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════ FAQ ══ -->
+<section class="faq-section">
+  <div class="container">
+    <span class="section-label reveal" style="text-align:center;display:block">FAQ</span>
+    <h2 class="section-title reveal" style="text-align:center;margin-bottom:40px">Frequently Asked Questions</h2>
+    <div class="faq-grid reveal">
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">Do I need a laptop to take the courses? <span class="arrow">▼</span></button>
+        <div class="faq-a"><p>Yes, you will need a laptop or desktop computer. Most courses can run on a basic laptop with at least 4GB RAM. We also sell laptops in our IT Store — ask about student discounts when you enrol.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">Are the courses online or physical? <span class="arrow">▼</span></button>
+        <div class="faq-a"><p>We offer both online (via Zoom + WhatsApp) and physical classes at our Lekki, Lagos office. Most courses support both modes — you can choose based on your location and preference.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">Can I pay in instalments? <span class="arrow">▼</span></button>
+        <div class="faq-a"><p>Yes! We offer a 2-instalment payment plan for all courses. Pay 60% at enrolment and 40% before the midpoint of the course. Contact us to arrange this when you submit your enrolment form.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">Will I get a certificate after the course? <span class="arrow">▼</span></button>
+        <div class="faq-a"><p>Yes, every student who completes the course and the capstone project receives a Webmuster Academy certificate. Our certificates are recognised by local and international employers.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">How long are the courses? <span class="arrow">▼</span></button>
+        <div class="faq-a"><p>Courses range from 5 to 14 weeks depending on the subject. Classes are typically 3 days per week (2–3 hours per session) with recordings available for those who miss sessions.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">Do you help with job placement after graduation? <span class="arrow">▼</span></button>
+        <div class="faq-a"><p>Absolutely. We have a dedicated alumni job board, LinkedIn network, and career coaches. We actively connect graduates with companies hiring in tech. Our current job placement rate is 94%.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════ CTA ══ -->
+<div class="cta-section">
+  <div class="container">
+    <div class="cta-inner reveal">
+      <div class="cta-text">
+        <h2>Ready to Start Your Tech Career?</h2>
+        <p>Over 2,000 students have already taken the first step. Your turn.</p>
+      </div>
+      <a href="#enroll" class="btn" style="background:var(--purple);color:var(--navy);padding:16px 40px;font-size:1rem;font-weight:800">Enrol Today →</a>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="logo">Web<span>muster</span></div>
+        <p>Building Nigeria's next generation of digital professionals through practical, world-class tech education since 2019.</p>
+        <div class="social-links">
+          <a class="social-btn" href="#">𝕏</a>
+          <a class="social-btn" href="#">in</a>
+          <a class="social-btn" href="#">f</a>
+          <a class="social-btn" href="#">▶</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Courses</h4>
+        <a href="#courses">Web Development</a>
+        <a href="#courses">UI/UX Design</a>
+        <a href="#courses">Digital Marketing</a>
+        <a href="#courses">Cybersecurity</a>
+        <a href="#courses">AI & Machine Learning</a>
+      </div>
+      <div class="footer-col">
+        <h4>Academy</h4>
+        <a href="#about-academy">About Us</a>
+        <a href="#path">How It Works</a>
+        <a href="#testimonials">Student Reviews</a>
+        <a href="#enroll">Enrol Now</a>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <a href="tel:08028878270">📞 08028878270</a>
+        <a href="tel:09022279548">📞 09022279548</a>
+        <a href="/cdn-cgi/l/email-protection#26434857534f544f4355665143444b535552435408484352">✉️ webmuster@outlook.com</a>
+        <a href="index.html">🌐 Main Website</a>
+        <a href="index.html#devices">🖥️ IT Store</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Webmuster Academy. All rights reserved.</p>
+      <p class="footer-heart">Made with <span>♥</span> in Lagos, Nigeria</p>
+      <p><a href="mailto:webmuster@outlook.com" style="color:var(--accent)">webmuster@outlook.com</a></p>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ── NAVBAR SCROLL ── */
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50);
+}, {passive:true});
+
+/* ── HAMBURGER ── */
+const ham = document.getElementById('hamburger');
+const mob = document.getElementById('mobile-menu');
+ham.addEventListener('click', () => {
+  ham.classList.toggle('open');
+  mob.classList.toggle('open');
+});
+mob.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+  ham.classList.remove('open'); mob.classList.remove('open');
+}));
+
+/* ── SCROLL REVEAL ── */
+if ('IntersectionObserver' in window) {
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach((e,i) => {
+      if (e.isIntersecting) { setTimeout(()=>e.target.classList.add('visible'),i*80); obs.unobserve(e.target); }
+    });
+  }, {threshold:0.1});
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+} else {
+  document.querySelectorAll('.reveal').forEach(el=>el.classList.add('visible'));
+}
+
+/* ── COUNTER ── */
+if ('IntersectionObserver' in window) {
+  const cobs = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        e.target.querySelectorAll('[data-count]').forEach(el=>{
+          const target=parseInt(el.dataset.count), dur=1600;
+          const step=Math.ceil(target/(dur/16)); let cur=0;
+          const t=setInterval(()=>{cur=Math.min(cur+step,target);el.textContent=cur;if(cur>=target)clearInterval(t);},16);
+        });
+        cobs.unobserve(e.target);
+      }
+    });
+  },{threshold:.5});
+  document.querySelectorAll('.stats-inner,.hero-stats').forEach(el=>cobs.observe(el));
+}
+
+/* ── FAQ TOGGLE ── */
+function toggleFaq(btn) {
+  const item = btn.closest('.faq-item');
+  const wasOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(i=>i.classList.remove('open'));
+  if (!wasOpen) item.classList.add('open');
+}
+
+/* ═══════════════════════════════════════════════════════
+   ACADEMY — CART + CHECKOUT INTEGRATION
+   Courses use the same shared cart as the main site.
+   "Enrol + Pay" → adds course to cart → goes to checkout.html
+═══════════════════════════════════════════════════════ */
+
+const COURSE_PRICES = {
+  'HTML, CSS & JavaScript Fundamentals': 45000,
+  'React.js & Modern Frontend Development': 65000,
+  'PHP & MySQL Backend Development': 60000,
+  'UI/UX Design with Figma': 50000,
+  'Digital Marketing & Social Media': 40000,
+  'WordPress Website Development': 35000,
+  'Data Analysis with Python & Excel': 55000,
+  'Cybersecurity Fundamentals & Ethical Hacking': 80000,
+  'AI & Machine Learning with Python': 90000,
+  'Mobile App Development with Flutter': 75000,
+  'Cloud Computing & DevOps': 85000,
+  'Video Editing & Content Creation': 38000,
+  'Graphics & Branding Design': 45000,
+  'Basic & Intermediate Networking': 50000,
+  'Computer Hardware Maintenance & Repair': 40000,
+};
+
+/* ── Enrol + Pay: adds course to cart then goes to checkout ── */
+function enrollAndPay(courseName, price, btn) {
+  // Load existing cart
+  let cart = [];
+  try { cart = JSON.parse(localStorage.getItem('webmuster_cart') || '[]'); } catch(e){}
+
+  // Check if already in cart
+  const exists = cart.find(i => i.id === 'course-' + courseName.replace(/\s+/g,'_').toLowerCase());
+  if (!exists) {
+    cart.push({
+      id:    'course-' + courseName.replace(/\s+/g,'_').toLowerCase(),
+      name:  courseName,
+      price: price,
+      qty:   1,
+      icon:  '🎓',
+      type:  'Academy Course',
+      source: 'academy'
+    });
+    localStorage.setItem('webmuster_cart', JSON.stringify(cart));
+  }
+
+  // Visual feedback then redirect
+  const orig = btn.innerHTML;
+  btn.innerHTML = '✓ Added! Going to checkout…';
+  btn.style.background = 'var(--green)';
+  btn.style.color = 'var(--navy)';
+  btn.style.borderColor = 'var(--green)';
+  btn.disabled = true;
+
+  setTimeout(() => { window.location.href = 'checkout.html'; }, 900);
+}
+
+/* ── Legacy: scroll down & pre-select (kept for form button) ── */
+function scrollToEnrol(courseName) {
+  document.getElementById('enroll').scrollIntoView({behavior:'smooth'});
+  setTimeout(()=>{
+    const sel = document.getElementById('e-course');
+    if (!sel) return;
+    for (let i = 0; i < sel.options.length; i++) {
+      if (sel.options[i].text.trim() === courseName.trim()) { sel.selectedIndex = i; break; }
+    }
+  }, 700);
+}
+
+/* ── Cart badge in navbar ── */
+function updateCartBadge() {
+  try {
+    const cart = JSON.parse(localStorage.getItem('webmuster_cart') || '[]');
+    const count = cart.reduce((s,i) => s + (i.qty||1), 0);
+    const badge = document.getElementById('cart-badge');
+    if (badge) { badge.textContent = count; badge.style.display = count > 0 ? 'flex' : 'none'; }
+  } catch(e){}
+}
+updateCartBadge();
+
+/* ── TOAST ── */
+let toastTimer;
+function showToast(msg, icon='✅') {
+  const t=document.getElementById('toast');
+  document.getElementById('ti').textContent=icon;
+  document.getElementById('tm').textContent=msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>t.classList.remove('show'),3500);
+}
+
+/* ── ENROLMENT FORM (enquiry only — no payment, for students who want to ask first) ── */
+document.getElementById('enroll-form').addEventListener('submit', function(e) {
+  e.preventDefault();
+  let ok = true;
+  const checks = [
+    {id:'e-fname', test:v=>v.trim().length>0, msg:'Required'},
+    {id:'e-lname', test:v=>v.trim().length>0, msg:'Required'},
+    {id:'e-email', test:v=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v), msg:'Enter a valid email'},
+    {id:'e-phone', test:v=>v.trim().length>6, msg:'Required'},
+    {id:'e-course',test:v=>v!=='' && v!==null, msg:'Please select a course'},
+  ];
+  checks.forEach(c=>{
+    const el=document.getElementById(c.id);
+    const g=el.closest('.form-group');
+    const err=g.querySelector('.form-error');
+    if(!c.test(el.value)){g.classList.add('error');if(err)err.textContent=c.msg;ok=false;}
+    else g.classList.remove('error');
+  });
+  if(!ok){showToast('Please fill all required fields','⚠️');return;}
+
+  const btn=document.getElementById('enroll-submit-btn');
+  btn.disabled=true; btn.innerHTML='⏳ Submitting…';
+
+  const selectedCourse = document.getElementById('e-course').value;
+  const coursePrice = COURSE_PRICES[selectedCourse] || 0;
+
+  const enrolment = {
+    id:     Date.now(),
+    ref:    'WMA-' + Math.random().toString(36).substring(2,8).toUpperCase(),
+    name:   document.getElementById('e-fname').value + ' ' + document.getElementById('e-lname').value,
+    email:  document.getElementById('e-email').value,
+    phone:  document.getElementById('e-phone').value,
+    course: selectedCourse,
+    fee:    coursePrice,
+    mode:   document.getElementById('e-mode').value,
+    level:  document.getElementById('e-level').value,
+    source: document.getElementById('e-source').value,
+    payment_status: 'unpaid',
+    status: 'enquiry',
+    created_at: new Date().toISOString()
+  };
+
+  // ── STEP 1: Save to localStorage immediately (always works) ──
+  const enrolments = JSON.parse(localStorage.getItem('wm_enrolments') || '[]');
+  enrolments.unshift(enrolment);
+  localStorage.setItem('wm_enrolments', JSON.stringify(enrolments));
+
+  // ── STEP 2: Sync to PHP/MySQL backend (XAMPP or cloud server) ──
+  fetch('api.php?action=save_enrolment', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(enrolment)
+  })
+  .catch(() => {}); // Already saved locally — silent fail is fine
+
+  // ── STEP 3: Show success immediately ──
+  this.innerHTML = `
+    <div style="text-align:center;padding:20px 0">
+      <div style="font-size:2.5rem;margin-bottom:10px">🎉</div>
+      <h3 style="font-family:var(--font-d);margin-bottom:8px">Enquiry Submitted!</h3>
+      <p style="color:var(--muted);font-size:.86rem;line-height:1.7;margin-bottom:8px">
+        Your reference: <strong style="color:var(--purple)">${enrolment.ref}</strong>
+      </p>
+      <p style="color:var(--muted);font-size:.86rem;line-height:1.7;margin-bottom:20px">
+        Hi <strong style="color:var(--white)">${enrolment.name}</strong>, we received your interest in
+        <em style="color:var(--purple)">${enrolment.course}</em>.<br/>
+        We'll contact you at <strong style="color:var(--accent)">${enrolment.email}</strong>
+        and <strong style="color:var(--accent)">${enrolment.phone}</strong> within 24 hours.<br/><br/>
+        <strong style="color:var(--gold)">Course Fee: ₦${coursePrice.toLocaleString()}</strong>
+      </p>
+      <button onclick="quickPayCourse('${enrolment.course.replace(/'/g,"\\'")}', ${coursePrice})"
+        style="background:var(--purple);color:var(--navy);border:none;border-radius:8px;padding:12px 28px;font-weight:700;font-size:.9rem;cursor:pointer;width:100%">
+        💳 Pay Now Instead →
+      </button>
+    </div>`;
+});
+
+/* ── Quick pay from success screen ── */
+function quickPayCourse(courseName, price) {
+  let cart = [];
+  try { cart = JSON.parse(localStorage.getItem('webmuster_cart') || '[]'); } catch(e){}
+  const key = 'course-' + courseName.replace(/\s+/g,'_').toLowerCase();
+  if (!cart.find(i => i.id === key)) {
+    cart.push({ id:key, name:courseName, price:price, qty:1, icon:'🎓', type:'Academy Course' });
+    localStorage.setItem('webmuster_cart', JSON.stringify(cart));
+  }
+  window.location.href = 'checkout.html';
+}
+</script>
+</body>
+</html>

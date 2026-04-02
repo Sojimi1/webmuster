@@ -1,0 +1,1103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Webmuster – Nigeria's premier web development agency. Book website development services and shop IT devices online."/>
+  <title>Webmuster — Web Development & IT Devices</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <!-- Favicon placeholder -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌐</text></svg>"/>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════════════
+     TOAST NOTIFICATION
+══════════════════════════════════════════════════════ -->
+<div id="toast" role="alert" aria-live="polite">
+  <span class="toast-icon">✅</span>
+  <span class="toast-msg"></span>
+</div>
+
+<!-- ══════════════════════════════════════════════════════
+     CART OVERLAY + SIDEBAR
+══════════════════════════════════════════════════════ -->
+<div id="cart-overlay" class="cart-overlay" aria-hidden="true"></div>
+
+<aside id="cart-sidebar" class="cart-sidebar" role="dialog" aria-label="Shopping Cart">
+  <div class="cart-header">
+    <h2>🛒 Your Cart</h2>
+    <button id="close-cart-btn" class="close-cart" aria-label="Close cart">✕</button>
+  </div>
+  <div id="cart-items" class="cart-items">
+    <div class="cart-empty">
+      <div class="empty-icon">🛒</div>
+      <p>Your cart is empty.<br>Add services or devices to get started.</p>
+    </div>
+  </div>
+  <div class="cart-footer">
+    <div class="cart-total">
+      <span>Total</span>
+      <span id="cart-total">₦0</span>
+    </div>
+    <button id="checkout-btn" class="checkout-btn" disabled>
+      Proceed to Checkout →
+    </button>
+  </div>
+</aside>
+
+<!-- ══════════════════════════════════════════════════════
+     CHECKOUT MODAL
+══════════════════════════════════════════════════════ -->
+<div id="checkout-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-label="Checkout">
+  <div class="modal">
+    <div id="checkout-body">
+      <h2>Checkout</h2>
+      <p class="modal-sub">Complete your details to confirm your order.</p>
+
+      <!-- Order summary -->
+      <div style="background:rgba(0,229,255,.04);border:1px solid var(--border);border-radius:12px;padding:16px;margin-bottom:24px;">
+        <div style="font-size:.78rem;color:var(--muted);font-weight:600;letter-spacing:2px;text-transform:uppercase;margin-bottom:10px;">Order Summary</div>
+        <div id="checkout-summary"></div>
+        <div style="display:flex;justify-content:space-between;padding-top:12px;margin-top:4px;border-top:1px solid var(--border);">
+          <span style="font-weight:700;">Total</span>
+          <span id="checkout-total" style="font-family:var(--font-display);font-weight:800;color:var(--gold);font-size:1.1rem;"></span>
+        </div>
+      </div>
+
+      <form id="checkout-form" novalidate>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="co-name">Full Name *</label>
+            <input type="text" id="co-name" placeholder="John Doe" required/>
+            <span class="form-error"></span>
+          </div>
+          <div class="form-group">
+            <label for="co-phone">Phone *</label>
+            <input type="tel" id="co-phone" placeholder="+234 800 000 0000" required/>
+            <span class="form-error"></span>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="co-email">Email Address *</label>
+          <input type="email" id="co-email" placeholder="you@company.com" required/>
+          <span class="form-error"></span>
+        </div>
+        <div class="form-group">
+          <label for="co-address">Delivery / Office Address</label>
+          <input type="text" id="co-address" placeholder="14 Admiralty Way, Lekki, Lagos"/>
+        </div>
+        <div class="form-group">
+          <label for="co-payment">Payment Method</label>
+          <select id="co-payment">
+            <option value="onsite">On-site / Pay on Arrival</option>
+            <option value="transfer">Bank Transfer</option>
+            <option value="card">Debit/Credit Card (on delivery)</option>
+          </select>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" onclick="closeCheckout()">← Back</button>
+          <button type="submit" id="place-order-btn" class="btn btn-primary" style="flex:2">Place Order →</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════
+     NAVIGATION
+══════════════════════════════════════════════════════ -->
+<nav id="navbar" role="navigation" aria-label="Main navigation">
+  <div class="nav-inner">
+    <a href="#hero" class="logo">Web<span>muster</span></a>
+
+    <ul class="nav-links" role="list">
+      <li><a href="#hero" class="active">Home</a></li>
+      <li><a href="#devices">Devices</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="academy.html">Academy</a></li>
+      <li><a href="#about">About Us</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+
+    <div class="nav-right">
+      <button class="cart-btn" aria-label="Open cart">
+        🛒 Cart
+        <span class="cart-count" style="display:none">0</span>
+      </button>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div id="mobile-menu" class="mobile-menu" role="navigation" aria-label="Mobile navigation">
+  <a href="#hero">🏠 Home</a>
+  <a href="#devices">🖥️ Devices</a>
+  <a href="#services">⚙️ Services</a>
+  <a href="academy.html">🎓 Academy</a>
+  <a href="#about">👥 About Us</a>
+  <a href="#contact">📞 Contact</a>
+  <button class="mobile-cart cart-btn">🛒 View Cart <span class="cart-count" style="display:none">0</span></button>
+</div>
+
+<!-- ══════════════════════════════════════════════════════
+     HERO
+══════════════════════════════════════════════════════ -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-inner">
+    <div class="hero-content">
+      <div class="hero-badge reveal">
+        <span class="pulse"></span>
+        Nigeria's Premier Web Development Agency
+      </div>
+      <h1 class="hero-title reveal">
+        We Build <em>Digital Experiences</em><br>That Grow Businesses
+      </h1>
+      <p class="hero-sub reveal">
+        From stunning websites to powerful web applications — Webmuster delivers modern, fast, and results-driven digital solutions for companies across Nigeria and beyond.
+      </p>
+      <div class="hero-btns reveal">
+        <button id="hero-book-btn" class="btn btn-primary">🚀 Book a Project</button>
+        <a href="#devices" class="btn btn-outline">🖥️ Shop Devices</a>
+      </div>
+      <div class="hero-stats reveal">
+        <div>
+          <div class="stat-num"><span data-count="120">0</span><span style="color:var(--accent)">+</span></div>
+          <div class="stat-label">Projects Delivered</div>
+        </div>
+        <div>
+          <div class="stat-num"><span data-count="98">0</span><span style="color:var(--accent)">%</span></div>
+          <div class="stat-label">Client Satisfaction</div>
+        </div>
+        <div>
+          <div class="stat-num"><span data-count="5">0</span><span style="color:var(--accent)">yrs</span></div>
+          <div class="stat-label">In Business</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-card-wrap">
+      <div class="floating-card reveal">
+        <div class="fc-head">
+          <div class="fc-icon">🚀</div>
+          <div>
+            <div class="fc-title">Book a Website</div>
+            <div class="fc-sub">Start your project today</div>
+          </div>
+        </div>
+        <div class="fc-field">
+          <strong>Service Type</strong>
+          <span>Business Website Design</span>
+        </div>
+        <div class="fc-field">
+          <strong>Preferred Date</strong>
+          <span>Select in the form below</span>
+        </div>
+        <div class="fc-field">
+          <strong>Budget Range</strong>
+          <span>₦80,000 – ₦300,000+</span>
+        </div>
+        <button class="fc-btn">Fill Booking Form ↓</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════
+     SERVICES
+══════════════════════════════════════════════════════ -->
+<section id="services">
+  <div class="container">
+    <span class="section-label reveal">What We Offer</span>
+    <h2 class="section-title reveal">Our Development Services</h2>
+    <p class="section-desc reveal">From startups to enterprises, we craft tailored web solutions that drive real business results.</p>
+
+    <div class="services-grid">
+      <div class="service-card reveal">
+        <div class="svc-icon">🎨</div>
+        <h3>Business Website Design</h3>
+        <p>Professional, mobile-first websites that represent your brand and convert visitors into customers.</p>
+        <div class="svc-price">From ₦80,000</div>
+        <button class="svc-book" data-service="Business Website Design" data-price="80000">Book This Service →</button>
+      </div>
+      <div class="service-card reveal">
+        <div class="svc-icon">🛒</div>
+        <h3>E-Commerce Store</h3>
+        <p>Full-featured online stores with payment gateways, inventory management, and fast checkout flows.</p>
+        <div class="svc-price">From ₦150,000</div>
+        <button class="svc-book" data-service="E-Commerce Store" data-price="150000">Book This Service →</button>
+      </div>
+      <div class="service-card reveal">
+        <div class="svc-icon">⚙️</div>
+        <h3>Web Application</h3>
+        <p>Custom web apps, dashboards, portals and platforms built with modern frameworks and REST APIs.</p>
+        <div class="svc-price">From ₦300,000</div>
+        <button class="svc-book" data-service="Web Application" data-price="300000">Book This Service →</button>
+      </div>
+      <div class="service-card reveal">
+        <div class="svc-icon">📱</div>
+        <h3>Landing Pages</h3>
+        <p>High-converting single pages optimised for ads, product launches, and lead generation campaigns.</p>
+        <div class="svc-price">From ₦40,000</div>
+        <button class="svc-book" data-service="Landing Page" data-price="40000">Book This Service →</button>
+      </div>
+      <div class="service-card reveal">
+        <div class="svc-icon">🔧</div>
+        <h3>Website Maintenance</h3>
+        <p>Monthly support plans, updates, security patches, backups and performance monitoring included.</p>
+        <div class="svc-price">From ₦15,000/mo</div>
+        <button class="svc-book" data-service="Website Maintenance" data-price="15000">Book This Service →</button>
+      </div>
+      <div class="service-card reveal">
+        <div class="svc-icon">📈</div>
+        <h3>SEO & Growth</h3>
+        <p>Search engine optimisation, speed tuning, and analytics setup to grow your online presence.</p>
+        <div class="svc-price">From ₦25,000/mo</div>
+        <button class="svc-book" data-service="SEO & Growth Package" data-price="25000">Book This Service →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════
+     BOOKING FORM
+══════════════════════════════════════════════════════ -->
+<section id="booking">
+  <div class="container">
+    <div class="booking-inner">
+      <!-- FORM -->
+      <div class="booking-form-box reveal">
+        <div class="form-heading">📋 Book Your Project</div>
+        <form id="booking-form" novalidate autocomplete="off">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="b-fname">First Name *</label>
+              <input type="text" id="b-fname" placeholder="John" required/>
+              <span class="form-error"></span>
+            </div>
+            <div class="form-group">
+              <label for="b-lname">Last Name *</label>
+              <input type="text" id="b-lname" placeholder="Doe" required/>
+              <span class="form-error"></span>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="b-email">Email Address *</label>
+            <input type="email" id="b-email" placeholder="john@company.com" required/>
+            <span class="form-error"></span>
+          </div>
+          <div class="form-group">
+            <label for="b-phone">Phone Number *</label>
+            <input type="tel" id="b-phone" placeholder="08028878270 / 09022279548" required/>
+            <span class="form-error"></span>
+          </div>
+          <div class="form-group">
+            <label for="b-company">Company Name</label>
+            <input type="text" id="b-company" placeholder="Your Company Ltd."/>
+          </div>
+          <div class="form-group">
+            <label for="b-service">Service Needed *</label>
+            <select id="b-service" required>
+              <option value="" disabled selected>Select a service…</option>
+              <option>Business Website Design</option>
+              <option>E-Commerce Store</option>
+              <option>Web Application</option>
+              <option>Landing Page</option>
+              <option>Website Maintenance</option>
+              <option>SEO & Growth Package</option>
+            </select>
+            <span class="form-error"></span>
+          </div>
+          <div class="form-group">
+            <label for="b-date">Preferred Start Date *</label>
+            <input type="date" id="b-date" required/>
+            <span class="form-error"></span>
+          </div>
+          <div class="form-group">
+            <label for="b-budget">Budget Range</label>
+            <select id="b-budget">
+              <option value="" disabled selected>Select budget…</option>
+              <option>Under ₦50,000</option>
+              <option>₦50,000 – ₦150,000</option>
+              <option>₦150,000 – ₦300,000</option>
+              <option>₦300,000 – ₦600,000</option>
+              <option>Above ₦600,000</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="b-notes">Project Description *</label>
+            <textarea id="b-notes" placeholder="Tell us about your project goals, features needed, and any references…" required></textarea>
+            <span class="form-error"></span>
+          </div>
+          <button type="submit" class="submit-btn">
+            <span>🛒</span> Add to Cart &amp; Proceed →
+          </button>
+        </form>
+      </div>
+
+      <!-- PROCESS INFO -->
+      <div class="booking-info reveal">
+        <span class="section-label">Simple Process</span>
+        <h3>From Booking<br>to Launch in 4 Steps</h3>
+        <p>We make the entire process simple, transparent, and collaborative — from your first message to your site going live.</p>
+
+        <div class="process-step">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <h4>Book &amp; Describe</h4>
+            <p>Fill out the form with your project details and add the booking to your cart.</p>
+          </div>
+        </div>
+        <div class="process-step">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <h4>Consultation Call</h4>
+            <p>Our team contacts you within 24hrs to discuss your vision, timeline and design preferences.</p>
+          </div>
+        </div>
+        <div class="process-step">
+          <div class="step-num">3</div>
+          <div class="step-body">
+            <h4>Design &amp; Development</h4>
+            <p>We build your website with regular updates and your approval at every stage of the process.</p>
+          </div>
+        </div>
+        <div class="process-step">
+          <div class="step-num">4</div>
+          <div class="step-body">
+            <h4>Launch &amp; Support</h4>
+            <p>We go live and provide ongoing support to keep everything running perfectly long-term.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════
+     DEVICES
+══════════════════════════════════════════════════════ -->
+<section id="devices">
+  <div class="container">
+    <span class="section-label reveal">IT Store</span>
+    <h2 class="section-title reveal">Shop IT Devices</h2>
+    <p class="section-desc reveal">Top quality laptops, accessories and tech equipment. Add to the same cart as your website booking and checkout once.</p>
+
+    <!-- Filter Buttons -->
+    <div class="devices-filter reveal">
+      <button class="filter-btn active" data-cat="all">All Devices</button>
+      <button class="filter-btn" data-cat="laptop">Laptops</button>
+      <button class="filter-btn" data-cat="desktop">Desktops</button>
+      <button class="filter-btn" data-cat="printer">Printers</button>
+      <button class="filter-btn" data-cat="networking">Networking</button>
+      <button class="filter-btn" data-cat="accessories">Accessories</button>
+      <button class="filter-btn" data-cat="power">Power</button>
+    </div>
+
+    <!-- DEVICE GRID (rendered by JS) -->
+    <div class="devices-grid" id="devices-grid"></div>
+
+    <!-- VIEW ALL → opens popup modal -->
+    <div style="text-align:center;margin-top:36px" id="load-more-wrap">
+      <button id="load-more-btn" class="btn btn-outline" onclick="openDeviceModal()" style="padding:13px 40px;font-size:.92rem;display:none">
+        ↓ View All Devices
+      </button>
+      <p id="devices-count-label" style="font-size:.78rem;color:var(--muted);margin-top:10px"></p>
+    </div>
+  </div>
+</section>
+
+<script>
+/* ═══════════════════════════════════════════════════════
+   FULL DEVICE CATALOGUE
+   To add more products: just add more objects below.
+   Each category supports unlimited items.
+═══════════════════════════════════════════════════════ */
+const ALL_DEVICES = [
+  /* ── LAPTOPS (12 initial + extras) ── */
+  {id:'lp-001',cat:'laptop',icon:'💻',badge:'HOT',  name:'Dell Latitude i7 11th Gen',    spec:'16GB RAM, 512GB SSD, 14" FHD. Business-grade performance.',  price:420000},
+  {id:'lp-002',cat:'laptop',icon:'💻',badge:'',     name:'HP EliteBook 840 G8',           spec:'Core i5, 8GB RAM, 256GB SSD, 14" FHD. Lightweight & fast.',   price:310000},
+  {id:'lp-003',cat:'laptop',icon:'💻',badge:'NEW',  name:'Lenovo ThinkPad X1 Carbon',     spec:'Core i7, 16GB RAM, 512GB SSD, 14" WQHD. Ultra-slim flagship.',price:580000},
+  {id:'lp-004',cat:'laptop',icon:'💻',badge:'',     name:'Apple MacBook Air M2',          spec:'8-core CPU, 8GB RAM, 256GB SSD. Fanless, all-day battery.',    price:750000},
+  {id:'lp-005',cat:'laptop',icon:'💻',badge:'',     name:'HP Pavilion 15 Core i5',        spec:'8GB RAM, 512GB SSD, 15.6" FHD. Great everyday laptop.',        price:220000},
+  {id:'lp-006',cat:'laptop',icon:'💻',badge:'',     name:'Dell Inspiron 15 3000',         spec:'Core i3, 4GB RAM, 256GB SSD. Budget-friendly starter laptop.',  price:160000},
+  {id:'lp-007',cat:'laptop',icon:'💻',badge:'',     name:'Lenovo IdeaPad Slim 5',         spec:'Ryzen 5, 8GB RAM, 512GB SSD. Thin, quiet, efficient.',         price:250000},
+  {id:'lp-008',cat:'laptop',icon:'💻',badge:'',     name:'ASUS VivoBook 15 OLED',         spec:'Core i5, 8GB RAM, 512GB SSD, OLED display. Vivid colours.',    price:290000},
+  {id:'lp-009',cat:'laptop',icon:'💻',badge:'',     name:'Microsoft Surface Pro 9',       spec:'Core i5, 8GB RAM, 256GB SSD. Tablet + laptop 2-in-1.',         price:620000},
+  {id:'lp-010',cat:'laptop',icon:'💻',badge:'',     name:'HP ProBook 450 G9',             spec:'Core i5, 16GB RAM, 512GB SSD. Durable business workhorse.',    price:335000},
+  {id:'lp-011',cat:'laptop',icon:'💻',badge:'',     name:'Acer Aspire 5 Core i7',         spec:'Core i7, 16GB RAM, 1TB SSD. Power & value in one package.',    price:380000},
+  {id:'lp-012',cat:'laptop',icon:'💻',badge:'',     name:'Dell XPS 13 Plus',              spec:'Core i7-12th Gen, 16GB RAM, 512GB SSD. Premium ultrabook.',    price:890000},
+  /* extra laptops loaded via "Load More" */
+  {id:'lp-013',cat:'laptop',icon:'💻',badge:'',     name:'HP Spectre x360 14',            spec:'Core i7, 16GB RAM, 512GB SSD, OLED. Best convertible 2024.',   price:740000,extra:true},
+  {id:'lp-014',cat:'laptop',icon:'💻',badge:'',     name:'Lenovo Legion 5 Gaming',        spec:'Ryzen 7, RTX 3060, 16GB RAM, 512GB SSD. Top gaming laptop.',   price:650000,extra:true},
+  {id:'lp-015',cat:'laptop',icon:'💻',badge:'',     name:'ASUS ROG Zephyrus G14',         spec:'Ryzen 9, RTX 4060, 16GB RAM. Compact gaming powerhouse.',      price:820000,extra:true},
+  {id:'lp-016',cat:'laptop',icon:'💻',badge:'',     name:'Apple MacBook Pro 14" M3',      spec:'M3 Pro chip, 18GB RAM, 512GB SSD. Professional-grade laptop.',  price:1250000,extra:true},
+
+  /* ── DESKTOPS (12) ── */
+  {id:'dt-001',cat:'desktop',
+ image: 'images/surge protector.jpg',    
+  name:'HP ProDesk 600 G6',             spec:'Core i5, 8GB RAM, 256GB SSD. Compact office powerhouse.',      price:280000},
+  {id:'dt-002',cat:'desktop',icon:'🖥️',badge:'NEW',name:'Dell OptiPlex 7090',            spec:'Core i7, 16GB RAM, 512GB SSD. High-performance workstation.',  price:370000},
+  {id:'dt-003',cat:'desktop',icon:'🖥️',badge:'',   name:'Lenovo ThinkCentre M75q',       spec:'Ryzen 5, 8GB RAM, 256GB SSD. Tiny form factor, big performance.',price:245000},
+  {id:'dt-004',cat:'desktop',
+ image: 'images/hp_elitedesk_800_g8.jpg',badge:'',   name:'HP EliteDesk 800 G8',           spec:'Core i7, 32GB RAM, 1TB SSD. Enterprise-grade mini tower.',      price:520000},
+  {id:'dt-005',cat:'desktop',icon:'🖥️',badge:'',   name:'Dell Vostro 3681',              spec:'Core i3, 4GB RAM, 1TB HDD. Budget office desktop.',             price:145000},
+  {id:'dt-006',cat:'desktop',icon:'🖥️',badge:'',   name:'Apple iMac 24" M3',             spec:'M3, 8GB RAM, 256GB SSD, 24" Retina display. All-in-one beauty.',price:1450000},
+  {id:'dt-007',cat:'desktop',icon:'🖥️',badge:'',   name:'ASUS ProArt Station PD500',     spec:'Core i9, 32GB RAM, 2TB SSD. Perfect for video editing.',        price:780000},
+  {id:'dt-008',cat:'desktop',icon:'🖥️',badge:'',   name:'HP Z2 Tower Workstation',       spec:'Core i7 Xeon, 64GB RAM, 1TB SSD. Engineering workstation.',     price:950000},
+  {id:'dt-009',cat:'desktop',icon:'🖥️',badge:'',   name:'Lenovo IdeaCentre 5',           spec:'Ryzen 7, 16GB RAM, 512GB SSD. Family & office all-rounder.',   price:320000},
+  {id:'dt-010',cat:'desktop',icon:'🖥️',badge:'',   name:'Dell Precision 3650 Tower',     spec:'Core i7, 32GB RAM, 512GB SSD. Professional workstation.',       price:680000},
+  {id:'dt-011',cat:'desktop',icon:'🖥️',badge:'',   name:'Intel NUC 12 Pro Mini PC',      spec:'Core i7, 16GB RAM, 512GB SSD. Tiny but mighty mini desktop.',   price:410000},
+  {id:'dt-012',cat:'desktop',icon:'🖥️',badge:'',   name:'Acer Veriton M4690G',           spec:'Core i5, 8GB RAM, 512GB SSD. Reliable mid-range business PC.',  price:260000},
+  {id:'dt-013',cat:'desktop',icon:'🖥️',badge:'',   name:'HP Victus Gaming Desktop',      spec:'Ryzen 5, RTX 3060, 16GB RAM, 512GB SSD. Gaming value pick.',   price:540000,extra:true},
+
+  /* ── PRINTERS (12) ── */
+  {id:'pr-001',cat:'printer',icon:'🖨️',badge:'',   name:'HP LaserJet Pro M404dn',        spec:'Mono laser, WiFi, duplex, 38ppm. Reliable office workhorse.',   price:95000},
+  {id:'pr-002',cat:'printer',icon:'🖨️',badge:'HOT',name:'Canon PIXMA G3420',             spec:'Colour inkjet, WiFi, all-in-one. Refillable ink — very cheap running cost.',price:55000},
+  {id:'pr-003',cat:'printer',icon:'🖨️',badge:'',   name:'Epson EcoTank L3250',           spec:'Colour, WiFi, all-in-one. 3-year ink supply included.',         price:65000},
+  {id:'pr-004',cat:'printer',icon:'🖨️',badge:'',   name:'HP LaserJet MFP M236sdw',       spec:'Mono laser, scan, copy, WiFi. Space-saving all-in-one.',        price:78000},
+  {id:'pr-005',cat:'printer',icon:'🖨️',badge:'',   name:'Brother HL-L2350DW',            spec:'Compact mono laser, WiFi direct, auto-duplex. Fast & quiet.',   price:62000},
+  {id:'pr-006',cat:'printer',icon:'🖨️',badge:'NEW',name:'Canon imageCLASS MF267dw',      spec:'Mono laser AIO, WiFi, 28ppm, 600dpi. Great for small offices.', price:88000},
+  {id:'pr-007',cat:'printer',icon:'🖨️',badge:'',   name:'Epson WorkForce Pro WF-7840',   spec:'Wide format A3, colour, WiFi, AIO. Great for design studios.',  price:145000},
+  {id:'pr-008',cat:'printer',icon:'🖨️',badge:'',   name:'HP OfficeJet Pro 9015e',        spec:'Colour inkjet AIO, smart features, fast 22ppm.',                price:72000},
+  {id:'pr-009',cat:'printer',icon:'🖨️',badge:'',   name:'Xerox VersaLink C405',          spec:'Colour laser AIO, A4, WiFi, cloud connect. Office grade.',      price:195000},
+  {id:'pr-010',cat:'printer',icon:'🖨️',badge:'',   name:'Ricoh SP 230SFNw',              spec:'Mono laser, scan, fax, WiFi. Great mid-range AIO printer.',     price:85000},
+  {id:'pr-011',cat:'printer',icon:'🖨️',badge:'',   name:'Samsung SL-M2070W',             spec:'Mono laser, WiFi, compact. Affordable printing solution.',      price:48000},
+  {id:'pr-012',cat:'printer',icon:'🖨️',badge:'',   name:'HP Color LaserJet Pro M255dw',  spec:'Colour laser, WiFi, 21ppm. Vivid colour output for offices.',   price:115000},
+  {id:'pr-013',cat:'printer',icon:'🖨️',badge:'',   name:'Canon i-SENSYS MF743Cdw',       spec:'Colour laser AIO, WiFi, touch screen. High-volume office.',    price:175000,extra:true},
+
+  /* ── NETWORKING (12) ── */
+  {id:'nw-001',cat:'networking',icon:'📡',badge:'', name:'Cisco RV160 VPN Router',        spec:'VPN, firewall, dual-WAN. Perfect for small office networks.',   price:68000},
+  {id:'nw-002',cat:'networking',icon:'🔀',badge:'', name:'TP-Link 24-Port Gigabit Switch',spec:'Managed, rackmount, fanless. Ideal for office LAN setups.',     price:55000},
+  {id:'nw-003',cat:'networking',icon:'📶',badge:'HOT',name:'Ubiquiti UniFi AP AC Pro',    spec:'802.11ac WiFi, dual-band, 1750Mbps. Enterprise access point.',  price:72000},
+  {id:'nw-004',cat:'networking',icon:'📡',badge:'', name:'MikroTik hEX S Router',         spec:'Gigabit router, SFP, 5 ports. Great for advanced networks.',    price:38000},
+  {id:'nw-005',cat:'networking',icon:'📶',badge:'', name:'TP-Link Archer AX73 WiFi 6',    spec:'AX5400, dual-band WiFi 6, 6 antennas. Ultra-fast home/office.', price:45000},
+  {id:'nw-006',cat:'networking',icon:'🔀',badge:'', name:'Netgear ProSAFE GS308E',        spec:'8-port Gigabit smart switch. Easy management, plug & play.',    price:28000},
+  {id:'nw-007',cat:'networking',icon:'📡',badge:'NEW',name:'Fortinet FortiGate 40F',      spec:'Next-gen firewall, SD-WAN, IPS. Enterprise security appliance.',price:185000},
+  {id:'nw-008',cat:'networking',icon:'📶',badge:'', name:'Cisco WAP571 Access Point',     spec:'Dual-band 802.11ac, PoE, ceiling mount. Corporate-grade WiFi.', price:95000},
+  {id:'nw-009',cat:'networking',icon:'🔌',badge:'', name:'Tripp Lite 16-Port Patch Panel',spec:'Cat6, 1U rackmount. Organise your office cabling cleanly.',     price:22000},
+  {id:'nw-010',cat:'networking',icon:'📡',badge:'', name:'TP-Link TL-R605 Multi-WAN',     spec:'Load balancing, VPN, 5-port. Handles multiple ISPs easily.',    price:32000},
+  {id:'nw-011',cat:'networking',icon:'📶',badge:'', name:'Huawei AX3 WiFi 6 Router',      spec:'3000Mbps, quad-core, OFDMA. Fast & affordable WiFi 6 router.',  price:35000},
+  {id:'nw-012',cat:'networking',icon:'🔀',badge:'', name:'D-Link DGS-1210-28 Switch',     spec:'24-port Gigabit managed switch. VLAN, QoS, web management.',    price:68000},
+  {id:'nw-013',cat:'networking',icon:'📡',badge:'', name:'Cisco Catalyst 2960-X Switch',  spec:'48-port, PoE+, stackable. Enterprise access layer switch.',     price:320000,extra:true},
+
+  /* ── ACCESSORIES (12) ── */
+  {id:'ac-001',cat:'accessories',icon:'⌨️',badge:'',name:'Logitech MX Keys Combo',        spec:'Wireless keyboard & mouse. Multi-device, backlit, rechargeable.',price:45000},
+  {id:'ac-002',cat:'accessories',icon:'📺',badge:'',name:'LG 27" 4K UHD Monitor',         spec:'IPS, USB-C, HDR400. Stunning clarity for design & development.', price:185000},
+  {id:'ac-003',cat:'accessories',icon:'💾',badge:'',name:'Samsung T7 Portable SSD 1TB',   spec:'NVMe, 1,050 MB/s read, USB 3.2. Pocket-sized speed.',           price:38000},
+  {id:'ac-004',cat:'accessories',icon:'📷',badge:'',name:'Logitech C920 HD Webcam',        spec:'1080p Full HD, stereo auto-focus. Perfect for video calls.',     price:28000},
+  {id:'ac-005',cat:'accessories',icon:'🖥️',badge:'HOT',name:'Dell 24" P2422H Monitor',   spec:'Full HD IPS, anti-glare, VESA mount. Crisp office display.',     price:95000},
+  {id:'ac-006',cat:'accessories',icon:'🎧',badge:'',name:'Sony WH-1000XM5 Headphones',    spec:'Industry-best noise cancelling, 30hr battery, USB-C.',          price:125000},
+  {id:'ac-007',cat:'accessories',icon:'🖱️',badge:'',name:'Logitech MX Master 3S',         spec:'8K DPI, quiet clicks, USB-C, customisable buttons. Pro mouse.', price:28000},
+  {id:'ac-008',cat:'accessories',icon:'🔌',badge:'',name:'Anker 10-Port USB-C Hub',        spec:'HDMI 4K, SD card, Gigabit LAN, 100W PD. One hub does all.',     price:22000},
+  {id:'ac-009',cat:'accessories',icon:'📱',badge:'',name:'Baseus 65W GaN Charger',         spec:'3-port USB-C PD + USB-A. Charge laptop, phone, tablet at once.',price:12000},
+  {id:'ac-010',cat:'accessories',icon:'💻',badge:'',name:'Targus 15.6" Laptop Backpack',   spec:'Anti-theft, USB charging port, padded sleeve. TSA-friendly.',   price:18000},
+  {id:'ac-011',cat:'accessories',icon:'🖥️',badge:'NEW',name:'ASUS ProArt 27" 4K OLED',   spec:'4K OLED, Delta E<2, USB-C 90W PD. Color-accurate display.',     price:380000},
+  {id:'ac-012',cat:'accessories',icon:'⌨️',badge:'',name:'Keychron K2 Mechanical Keyboard',spec:'Wireless/wired, 75% layout, hot-swappable. Loved by developers.',price:32000},
+  {id:'ac-013',cat:'accessories',icon:'🎙️',badge:'',name:'Blue Yeti USB Microphone',       spec:'Professional condenser mic, 3 polar patterns. Crystal clear audio.',price:48000,extra:true},
+  {id:'ac-014',cat:'accessories',icon:'🖥️',badge:'',name:'BenQ PD2705U 4K Monitor',       spec:'27" 4K IPS, Thunderbolt 3, KVM switch. Designer monitor.',      price:245000,extra:true},
+
+  /* ── POWER / UPS (12) ── */
+  {id:'pw-001',cat:'power',icon:'🔋',badge:'ESSENTIAL',name:'APC Smart-UPS 1500VA',       spec:'Pure sine wave, LCD, USB. Essential for Nigeria offices.',       price:120000},
+  {id:'pw-002',cat:'power',icon:'🔋',badge:'',name:'Eaton 5PX 1500VA UPS',               spec:'True online double-conversion, 1440W, rack/tower. Enterprise.', price:195000},
+  {id:'pw-003',cat:'power',icon:'🔋',badge:'HOT', name:'Blazer 800VA Line-Interactive',  spec:'Simulated sine wave, 480W, 4 outlets. Budget office backup.',    price:42000},
+  {id:'pw-004',cat:'power',icon:'⚡',badge:'',name:'Luminous 1KVA Solar Inverter',        spec:'Pure sine wave, MPPT, solar + grid. Best for load-shedding.',   price:88000},
+  {id:'pw-005',cat:'power',icon:'🔋',badge:'',name:'APC Back-UPS Pro 1500VA',             spec:'AVR, 900W, LCD, 10 outlets. Protects servers & workstations.',  price:85000},
+  {id:'pw-006',cat:'power',icon:'⚡',badge:'',name:'Felicity 3.5KVA Solar Inverter',      spec:'Off-grid, MPPT 60A, pure sine. Powers full office setup.',       price:165000},
+  {id:'pw-007',cat:'power',icon:'🔌',badge:'',name:'Schneider Electric SPM1500T UPS',     spec:'1500VA, line-interactive, AVR. Reliable and widely serviced.',   price:75000},
+  {id:'pw-008',cat:'power',icon:'🔋',badge:'NEW',name:'Vertiv Liebert PSI5 1500VA',       spec:'Online double-conversion, 1350W, LCD. Data center grade.',      price:210000},
+  {id:'pw-009',cat:'power',icon:'⚡',badge:'',name:'Su-Kam 5KVA Solar PCU',               spec:'5KVA PWM charge controller, pure sine. Whole-office solar.',    price:245000},
+  {id:'pw-010',cat:'power',icon:'🔌',badge:'',name:'CCTV Surge Protector Strip',          spec:'8-way outlet, 3000 joules, 10A. Protect all your equipment.',   price:8500},
+  {id:'pw-011',cat:'power',icon:'🔋',badge:'',name:'Emerson Network 700VA UPS',           spec:'Standby UPS, 420W, 6 outlets, USB. Entry-level protection.',    price:38000},
+  {id:'pw-012',cat:'power',icon:'⚡',badge:'',name:'Must Solar 2KVA Hybrid Inverter',     spec:'MPPT, WiFi monitoring, 2000VA. Smart solar + grid hybrid.',     price:138000},
+  {id:'pw-013',cat:'power',icon:'🔋',badge:'',name:'Cyberpower PR1500ELCD UPS',           spec:'1500VA, pure sine, LCD, 10A. Professional rack/tower UPS.',     price:165000,extra:true},
+];
+
+/* ═══════════════════════════════════════════════════════
+   DEVICES RENDER ENGINE
+═══════════════════════════════════════════════════════ */
+const PAGE_SIZE   = 12;
+let currentCat    = 'all';
+let showingExtra  = false;
+
+function deviceCard(d) {
+  const displayImage = d.image ? `<img src="${d.image}" alt="${d.name}" style="width:100%; height:100%; object-fit:cover; border-radius:8px;">` : d.icon;
+  return `<div class="device-card reveal" data-cat="${d.cat}">
+    <div class="device-img">
+      ${displayImage}
+      ${d.badge ? `<span class="device-badge">${d.badge}</span>` : ''}
+    </div>
+    <div class="device-body">
+      <div class="device-cat">${d.cat.charAt(0).toUpperCase()+d.cat.slice(1)}</div>
+      <h4>${d.name}</h4>
+      <p>${d.spec}</p>
+      <div class="device-footer">
+        <div class="device-price">₦${d.price.toLocaleString()}</div>
+        <button class="add-cart-btn" onclick="pageAddToCart(this)"
+          data-id="${d.id}" data-name="${d.name}"
+          data-price="${d.price}" data-icon="${d.icon || '💻'}" data-image="${d.image || ''}" data-type="${d.cat}">+ Cart</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+function renderDevices(cat, showExtra) {
+  const grid = document.getElementById('devices-grid');
+  const btn  = document.getElementById('load-more-btn');
+  const lbl  = document.getElementById('devices-count-label');
+
+  let pool = cat === 'all' ? ALL_DEVICES : ALL_DEVICES.filter(d => d.cat === cat);
+  const initial = pool.filter(d => !d.extra);
+  const extra   = pool.filter(d => d.extra);
+
+  const toShow = showExtra ? [...initial, ...extra] : initial.slice(0, PAGE_SIZE);
+  grid.innerHTML = toShow.map(deviceCard).join('');
+
+  // buttons use onclick="pageAddToCart(this)" — no addEventListener needed, no duplicates possible
+
+  // Re-trigger reveal
+  grid.querySelectorAll('.reveal').forEach(el => {
+    el.classList.remove('visible');
+    setTimeout(() => el.classList.add('visible'), 50);
+  });
+
+  // Load More button
+  const remaining = showExtra ? 0 : extra.length;
+  btn.style.display = remaining > 0 ? 'inline-flex' : 'none';
+  btn.textContent = `↓ Load ${remaining} More ${cat === 'all' ? 'Devices' : cat.charAt(0).toUpperCase()+cat.slice(1)+'s'}`;
+  lbl.textContent = `Showing ${toShow.length} of ${pool.length} ${cat === 'all' ? 'devices' : cat+'s'}`;
+}
+
+/* ══════════════════════════════════
+   DEVICE POPUP MODAL
+══════════════════════════════════ */
+let modalCat = 'all';
+
+function openDeviceModal() {
+  modalCat = currentCat; // inherit current filter
+  document.getElementById('devices-modal').style.display = 'block';
+  document.body.style.overflow = 'hidden';
+  // Set active filter button in modal to match current page filter
+  document.querySelectorAll('.mfbtn').forEach(b => {
+    b.classList.toggle('active', b.dataset.cat === modalCat);
+  });
+  renderModalDevices(modalCat);
+}
+
+function closeDeviceModal() {
+  document.getElementById('devices-modal').style.display = 'none';
+  document.body.style.overflow = '';
+}
+
+function modalFilter(cat, btn) {
+  modalCat = cat;
+  document.querySelectorAll('.mfbtn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderModalDevices(cat);
+}
+
+function modalDeviceCard(d) {
+  const displayImage = d.image ? `<img src="${d.image}" alt="${d.name}" style="width:40px; height:40px; object-fit:cover; border-radius:4px; margin-right:10px;">` : d.icon;
+  return `<div class="modal-device-card">
+    <div class="modal-device-icon">${displayImage}${d.badge ? ` <span style="font-size:.55rem;background:rgba(0,229,255,.15);color:#00e5ff;border-radius:4px;padding:1px 5px;vertical-align:top;font-family:DM Sans,sans-serif;font-weight:700">${d.badge}</span>` : ''}</div>
+    <div class="modal-device-name">${d.name}</div>
+    <div class="modal-device-spec">${d.spec}</div>
+    <div class="modal-device-footer">
+      <div class="modal-device-price">₦${d.price.toLocaleString()}</div>
+      <button class="modal-add-btn"
+        data-id="${d.id}" data-name="${d.name}"
+        data-price="${d.price}" data-icon="${d.icon || '💻'}" data-image="${d.image || ''}" data-type="${d.cat}"
+        onclick="modalAddToCart(this)">+ Cart</button>
+    </div>
+  </div>`;
+}
+
+function renderModalDevices(cat) {
+  const grid = document.getElementById('modal-devices-grid');
+  const lbl  = document.getElementById('modal-count-label');
+  const pool = cat === 'all' ? ALL_DEVICES : ALL_DEVICES.filter(d => d.cat === cat);
+  grid.innerHTML = pool.map(modalDeviceCard).join('');
+  lbl.textContent = `Showing all ${pool.length} ${cat === 'all' ? 'devices' : cat + 's'}`;
+}
+
+function modalAddToCart(btn) {
+  if (typeof addToCart === 'function') {
+    addToCart({ id:btn.dataset.id, name:btn.dataset.name,
+      price:parseInt(btn.dataset.price), icon:btn.dataset.icon, 
+      image:btn.dataset.image||'', type:btn.dataset.type, qty:1 });
+  }
+  btn.textContent = '✓ Added';
+  btn.classList.add('added');
+  setTimeout(() => { btn.textContent = '+ Cart'; btn.classList.remove('added'); }, 2000);
+}
+
+// Close modal on Escape key
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeDeviceModal(); });
+
+/* Keep loadMoreDevices for backward compat — now opens the modal */
+function loadMoreDevices() { openDeviceModal(); }
+
+/* ══════════════════════════════════
+   TECH NEWS POPUP (appears after 10s)
+   Fetches from GNews API (free tier)
+   Falls back to curated headlines if API
+   is unavailable (no CORS key needed)
+══════════════════════════════════ */
+const FALLBACK_NEWS = [
+  { title: "Apple set to launch new MacBook Pro with M4 chip — faster, thinner, longer battery life", source: "Tech Insider", url: "#" },
+  { title: "Google unveils Gemini 2.0 Ultra — AI that can reason across images, code and voice", source: "The Verge", url: "#" },
+  { title: "Samsung Galaxy S25 Ultra breaks speed records in latest benchmark tests", source: "GSMArena", url: "#" },
+  { title: "Nigeria's tech ecosystem raises $430M in Q1 2025 — fintech leads the way", source: "TechCabal", url: "#" },
+  { title: "Snapdragon X Elite chips now powering 40+ new Windows laptops — here are the best picks", source: "Engadget", url: "#" },
+  { title: "OpenAI releases GPT-5: multimodal, faster, and free for all users", source: "TechCrunch", url: "#" },
+  { title: "Starlink now available in 12 more African countries — Nigerian speeds reach 200Mbps", source: "Space.com", url: "#" },
+  { title: "HP, Dell and Lenovo slash laptop prices in Nigeria ahead of new back-to-school season", source: "Business Day", url: "#" },
+];
+
+let newsItems = [];
+let newsIndex = 0;
+let newsPopupShown = false;
+
+async function loadTechNews() {
+  // GNews API — free tier, 100 req/day, no auth needed for public endpoint
+  // Using technology category for Nigeria-relevant results
+  try {
+    const res = await fetch(
+      'https://gnews.io/api/v4/top-headlines?category=technology&lang=en&country=ng&max=8&apikey=demo',
+      { signal: AbortSignal.timeout(4000) }
+    );
+    if (res.ok) {
+      const data = await res.json();
+      if (data.articles && data.articles.length > 0) {
+        newsItems = data.articles.map(a => ({
+          title: a.title,
+          source: a.source?.name || 'Tech News',
+          url: a.url || '#'
+        }));
+        return;
+      }
+    }
+  } catch(e) { /* fall through to fallback */ }
+  // Fallback — always works, no API key needed
+  newsItems = FALLBACK_NEWS;
+}
+
+function renderNewsItem() {
+  if (!newsItems.length) return;
+  const item = newsItems[newsIndex % newsItems.length];
+  const el = document.getElementById('news-content');
+  const src = document.getElementById('news-source-label');
+  if (!el) return;
+  el.innerHTML = `
+    <a href="${item.url}" target="_blank" rel="noopener"
+      style="display:block;font-size:.85rem;color:#f0f4ff;line-height:1.55;font-weight:600;
+             text-decoration:none;transition:color .2s"
+      onmouseover="this.style.color='#00e5ff'" onmouseout="this.style.color='#f0f4ff'">
+      ${item.title}
+    </a>
+    <div style="margin-top:10px;display:flex;align-items:center;gap:8px">
+      <span style="width:6px;height:6px;background:#00e5ff;border-radius:50%;flex-shrink:0"></span>
+      <span style="font-size:.73rem;color:rgba(136,146,176,.7)">${item.source}</span>
+    </div>`;
+  if (src) src.textContent = `${newsIndex + 1} of ${newsItems.length}`;
+}
+
+function fetchNextNews() {
+  newsIndex = (newsIndex + 1) % newsItems.length;
+  renderNewsItem();
+}
+
+function closeNewsPopup() {
+  const popup = document.getElementById('news-popup');
+  if (popup) { popup.style.animation = 'none'; popup.style.display = 'none'; }
+  newsPopupShown = true;
+  // Don't show again for this session
+  sessionStorage.setItem('wm_news_shown', '1');
+}
+
+// Show popup after 10 seconds — only once per session
+setTimeout(async () => {
+  if (sessionStorage.getItem('wm_news_shown')) return;
+  await loadTechNews();
+  if (!newsItems.length) return;
+  const popup = document.getElementById('news-popup');
+  if (!popup) return;
+  renderNewsItem();
+  popup.style.display = 'block';
+  newsPopupShown = true;
+  // Auto-dismiss after 30 seconds if not interacted with
+  setTimeout(() => {
+    if (popup.style.display !== 'none') closeNewsPopup();
+  }, 30000);
+}, 10000);
+
+// Override initDeviceFilter to use JS render engine
+document.addEventListener('DOMContentLoaded', () => {
+  renderDevices('all', false);
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      currentCat   = btn.dataset.cat;
+      showingExtra = false;
+      renderDevices(currentCat, false);
+    });
+  });
+});
+</script>
+
+<!-- ══════════════════════════════════════════════════════
+     ABOUT
+══════════════════════════════════════════════════════ -->
+<section id="about">
+  <div class="container">
+    <div class="about-inner">
+      <!-- Visual -->
+      <div class="about-visual reveal">
+        <div class="about-main-card">
+          <span class="overlay-tag">✦ Est. 2019 · Lagos, Nigeria</span>
+          <h3>Built by Passionate Developers &amp; Designers</h3>
+          <p>Our team of 12 specialists brings technical excellence and creative vision to every single project we take on.</p>
+        </div>
+        <div class="about-stat-card">
+          <div class="big">12</div>
+          <small>Expert Team<br/>Members</small>
+        </div>
+      </div>
+
+      <!-- Text -->
+      <div class="about-text reveal">
+        <span class="section-label">About Webmuster</span>
+        <h2 class="section-title">We Turn Your Vision Into a Digital Reality</h2>
+        <p>Founded in Lagos in 2019, Webmuster has grown into one of Nigeria's trusted web agencies, delivering high-quality digital products for businesses of all sizes across the country and beyond.</p>
+        <p>We combine technical expertise with strategic thinking to build websites and applications that don't just look great — they perform, convert, and scale with your business.</p>
+        <p>In addition to web development, we supply quality IT devices and hardware directly to businesses, making Webmuster a one-stop shop for your digital transformation.</p>
+
+        <div style="margin-top:32px">
+          <div class="skill-bar">
+            <div class="skill-label"><span>Web Design &amp; UI/UX</span><span>96%</span></div>
+            <div class="bar-track"><div class="bar-fill" data-width="96%" style="width:0"></div></div>
+          </div>
+          <div class="skill-bar">
+            <div class="skill-label"><span>WordPress &amp; CMS Development</span><span>94%</span></div>
+            <div class="bar-track"><div class="bar-fill" data-width="94%" style="width:0"></div></div>
+          </div>
+          <div class="skill-bar">
+            <div class="skill-label"><span>E-Commerce &amp; WooCommerce</span><span>91%</span></div>
+            <div class="bar-track"><div class="bar-fill" data-width="91%" style="width:0"></div></div>
+          </div>
+          <div class="skill-bar">
+            <div class="skill-label"><span>SEO &amp; Performance Optimisation</span><span>88%</span></div>
+            <div class="bar-track"><div class="bar-fill" data-width="88%" style="width:0"></div></div>
+          </div>
+          <div class="skill-bar">
+            <div class="skill-label"><span>Custom Web Applications</span><span>85%</span></div>
+            <div class="bar-track"><div class="bar-fill" data-width="85%" style="width:0"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════
+     TESTIMONIALS
+══════════════════════════════════════════════════════ -->
+<section id="testimonials">
+  <div class="container">
+    <span class="section-label reveal">Client Reviews</span>
+    <h2 class="section-title reveal">What Our Clients Say</h2>
+    <p class="section-desc reveal">Real feedback from businesses we've helped grow online across Nigeria.</p>
+
+    <div class="testi-grid">
+      <div class="testi-card reveal">
+        <div class="stars">★★★★★</div>
+        <blockquote>"Webmuster built our entire e-commerce platform in just 3 weeks. Sales have tripled since launch. Absolutely incredible team to work with — professional throughout."</blockquote>
+        <div class="testi-author">
+          <div class="avatar">AO</div>
+          <div>
+            <div class="author-name">Adebayo Okonkwo</div>
+            <div class="author-role">CEO, FreshMart Lagos</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card reveal">
+        <div class="stars">★★★★★</div>
+        <blockquote>"Professional, responsive and creative. They understood our brand perfectly and delivered a website that truly stands out. Highly recommend Webmuster to any business."</blockquote>
+        <div class="testi-author">
+          <div class="avatar">CF</div>
+          <div>
+            <div class="author-name">Chioma Fawehinmi</div>
+            <div class="author-role">MD, Radiance Beauty</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card reveal">
+        <div class="stars">★★★★★</div>
+        <blockquote>"We booked our website design AND bought our office laptops and UPS from Webmuster's store — all in one cart, one checkout. It couldn't have been easier. 10/10."</blockquote>
+        <div class="testi-author">
+          <div class="avatar">TM</div>
+          <div>
+            <div class="author-name">Tunde Madaki</div>
+            <div class="author-role">Director, BuildTech Nigeria</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════
+     CTA BANNER
+══════════════════════════════════════════════════════ -->
+<div id="cta-banner">
+  <div class="container">
+    <div class="cta-inner reveal">
+      <div class="cta-text">
+        <h2>Ready to Start Your Project?</h2>
+        <p>Book a consultation today and let's build something extraordinary together.</p>
+      </div>
+      <a href="#booking" class="btn btn-primary" style="padding:16px 40px;font-size:1rem">Get Started Today →</a>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════
+     CONTACT
+══════════════════════════════════════════════════════ -->
+<section id="contact">
+  <div class="container">
+    <div class="contact-inner">
+      <!-- Info -->
+      <div class="contact-info reveal">
+        <span class="section-label">Get in Touch</span>
+        <h2 class="section-title">Let's Talk About<br>Your Project</h2>
+        <p>Have questions or want a custom quote? Reach out through any of the channels below or fill in the contact form.</p>
+        <div class="contact-item">
+          <div class="c-icon">📍</div>
+          <div class="c-text">
+            <h4>Office Address</h4>
+            <p>14 Admiralty Way, Lekki Phase 1, Lagos, Nigeria</p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="c-icon">📞</div>
+          <div class="c-text">
+            <h4>Phone / WhatsApp</h4>
+            <p>08028878270 / 09022279548</p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="c-icon">✉️</div>
+          <div class="c-text">
+            <h4>Email</h4>
+            <p><a href="/cdn-cgi/l/email-protection#a8dfcdcac5dddbdccddae8c7dddcc4c7c7c386cbc7c5"><span class="__cf_email__" data-cfemail="88ffedeae5fdfbfcedfac8e7fdfce4e7e7e3a6ebe7e5">[email&#160;protected]</span></a></p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="c-icon">🕐</div>
+          <div class="c-text">
+            <h4>Working Hours</h4>
+            <p>Mon – Fri: 8am – 6pm &nbsp;|&nbsp; Sat: 10am – 2pm</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contact Form -->
+      <div class="contact-form-box reveal">
+        <div class="form-heading">📨 Send a Message</div>
+        <form id="contact-form" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="c-name">Your Name *</label>
+              <input type="text" id="c-name" placeholder="Full Name" required/>
+              <span class="form-error"></span>
+            </div>
+            <div class="form-group">
+              <label for="c-email">Email *</label>
+              <input type="email" id="c-email" placeholder="you@email.com" required/>
+              <span class="form-error"></span>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="c-subject">Subject *</label>
+            <input type="text" id="c-subject" placeholder="What's this about?" required/>
+            <span class="form-error"></span>
+          </div>
+          <div class="form-group">
+            <label for="c-message">Message *</label>
+            <textarea id="c-message" style="min-height:130px" placeholder="Tell us more about how we can help you…" required></textarea>
+            <span class="form-error"></span>
+          </div>
+          <button type="submit" class="submit-btn">
+            <span>✉️</span> Send Message →
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════
+     FOOTER
+══════════════════════════════════════════════════════ -->
+<footer>
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="logo">Web<span>muster</span></div>
+        <p>Building world-class digital experiences for Nigerian businesses and beyond. Web development + IT devices, all in one place.</p>
+        <div class="social-links">
+          <a class="social-btn" href="#" aria-label="Twitter/X">𝕏</a>
+          <a class="social-btn" href="#" aria-label="LinkedIn">in</a>
+          <a class="social-btn" href="#" aria-label="Facebook">f</a>
+          <a class="social-btn" href="#" aria-label="YouTube">▶</a>
+          <a class="social-btn" href="#" aria-label="WhatsApp">📱</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <a href="#services">Business Websites</a>
+        <a href="#services">E-Commerce Stores</a>
+        <a href="#services">Web Applications</a>
+        <a href="#services">Landing Pages</a>
+        <a href="#services">SEO &amp; Growth</a>
+      </div>
+      <div class="footer-col">
+        <h4>IT Devices</h4>
+        <a href="#devices">Laptops</a>
+        <a href="#devices">Desktops</a>
+        <a href="#devices">Printers</a>
+        <a href="#devices">Networking</a>
+        <a href="#devices">Power &amp; UPS</a>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a href="#about">About Us</a>
+        <a href="#testimonials">Client Reviews</a>
+        <a href="#contact">Contact</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Webmuster. All rights reserved.</p>
+      <p class="footer-heart">Made with <span>♥</span> in Lagos, Nigeria</p>
+      <p><a href="/cdn-cgi/l/email-protection#eb9c8e89869e989f8e99ab849e9f87848480c5888486"><span class="__cf_email__" data-cfemail="493e2c2b243c3a3d2c3b09263c3d25262622672a2624">[email&#160;protected]</span></a></p>
+    </div>
+  </div>
+</footer>
+
+<!-- ══════════════════════════════════════════════════════
+     SCRIPTS — app.js handles: cart, booking form, contact form, checkout
+══════════════════════════════════════════════════════ -->
+<script src="js/app.js"></script>
+<script>
+/* Single global add-to-cart handler — used by onclick on device cards.
+   No addEventListener anywhere so there is zero risk of double-firing. */
+function pageAddToCart(btn) {
+  if (typeof addToCart !== 'function') return;
+  addToCart({ id:btn.dataset.id, name:btn.dataset.name,
+    price:parseInt(btn.dataset.price), icon:btn.dataset.icon||'💻',
+    image:btn.dataset.image||'', type:btn.dataset.type, qty:1 });
+  btn.textContent = '✓ Added';
+  btn.classList.add('added');
+  setTimeout(() => { btn.textContent = '+ Cart'; btn.classList.remove('added'); }, 2000);
+}
+</script>
+
+<!-- ═══════════════════════════════════════════════════════
+     DEVICES POPUP MODAL
+═══════════════════════════════════════════════════════ -->
+<div id="devices-modal" style="display:none;position:fixed;inset:0;z-index:9000;background:rgba(6,11,32,.97);overflow-y:auto;animation:fadeInModal .25s ease">
+  <!-- Header bar -->
+  <div style="position:sticky;top:0;z-index:10;background:rgba(10,15,46,.98);border-bottom:1px solid rgba(0,229,255,.15);padding:16px 24px;display:flex;align-items:center;justify-content:space-between;backdrop-filter:blur(12px)">
+    <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap">
+      <div style="font-family:'Syne',sans-serif;font-weight:800;font-size:1.15rem;color:#f0f4ff">🛒 All Devices</div>
+      <!-- Modal filter buttons -->
+      <div style="display:flex;gap:8px;flex-wrap:wrap" id="modal-filters">
+        <button class="mfbtn active" data-cat="all" onclick="modalFilter('all',this)">All</button>
+        <button class="mfbtn" data-cat="laptop" onclick="modalFilter('laptop',this)">💻 Laptops</button>
+        <button class="mfbtn" data-cat="desktop" onclick="modalFilter('desktop',this)">🖥️ Desktops</button>
+        <button class="mfbtn" data-cat="printer" onclick="modalFilter('printer',this)">🖨️ Printers</button>
+        <button class="mfbtn" data-cat="networking" onclick="modalFilter('networking',this)">📡 Networking</button>
+        <button class="mfbtn" data-cat="accessories" onclick="modalFilter('accessories',this)">🎧 Accessories</button>
+        <button class="mfbtn" data-cat="power" onclick="modalFilter('power',this)">🔋 Power</button>
+      </div>
+    </div>
+    <button onclick="closeDeviceModal()" style="background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);color:#f0f4ff;border-radius:8px;padding:9px 20px;font-weight:700;font-size:.88rem;cursor:pointer;display:flex;align-items:center;gap:8px;transition:all .2s;white-space:nowrap" onmouseover="this.style.background='rgba(255,80,80,.15)'" onmouseout="this.style.background='rgba(255,255,255,.08)'">
+      ✕ Close
+    </button>
+  </div>
+  <!-- Device count label -->
+  <div id="modal-count-label" style="padding:12px 24px 0;font-size:.78rem;color:rgba(136,146,176,.8)"></div>
+  <!-- Horizontal scrolling device rows -->
+  <div id="modal-devices-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px;padding:20px 24px 40px"></div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════
+     TECH NEWS POPUP
+═══════════════════════════════════════════════════════ -->
+<div id="news-popup" style="display:none;position:fixed;bottom:24px;right:24px;z-index:8000;width:340px;max-width:calc(100vw - 32px);background:linear-gradient(135deg,#0d1535,#111630);border:1px solid rgba(0,229,255,.25);border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,.6),0 0 0 1px rgba(0,229,255,.08);animation:slideUpNews .4s cubic-bezier(.34,1.56,.64,1)">
+  <!-- Popup header -->
+  <div style="padding:14px 16px 10px;border-bottom:1px solid rgba(0,229,255,.1);display:flex;align-items:center;justify-content:space-between">
+    <div style="display:flex;align-items:center;gap:8px">
+      <span style="font-size:1rem">📡</span>
+      <span style="font-family:'Syne',sans-serif;font-weight:700;font-size:.82rem;color:#00e5ff;letter-spacing:.5px;text-transform:uppercase">Tech News</span>
+      <span id="news-live-dot" style="width:7px;height:7px;background:#00e676;border-radius:50%;display:inline-block;animation:pulse 2s infinite"></span>
+    </div>
+    <button onclick="closeNewsPopup()" style="background:none;border:none;color:rgba(136,146,176,.7);font-size:1.1rem;cursor:pointer;padding:2px 6px;border-radius:4px;line-height:1" onmouseover="this.style.color='#f0f4ff'" onmouseout="this.style.color='rgba(136,146,176,.7)'">✕</button>
+  </div>
+  <!-- News content -->
+  <div id="news-content" style="padding:14px 16px">
+    <div style="text-align:center;padding:16px 0;color:rgba(136,146,176,.7);font-size:.82rem">⏳ Fetching latest tech news…</div>
+  </div>
+  <!-- Footer -->
+  <div style="padding:0 16px 14px;display:flex;align-items:center;justify-content:space-between">
+    <button onclick="fetchNextNews()" style="background:none;border:1px solid rgba(0,229,255,.2);color:rgba(0,229,255,.8);border-radius:6px;padding:5px 12px;font-size:.75rem;cursor:pointer;transition:all .2s" onmouseover="this.style.borderColor='rgba(0,229,255,.6)'" onmouseout="this.style.borderColor='rgba(0,229,255,.2)'">Next →</button>
+    <span id="news-source-label" style="font-size:.7rem;color:rgba(136,146,176,.5)">Loading…</span>
+  </div>
+</div>
+
+<style>
+@keyframes fadeInModal { from{opacity:0;transform:scale(.98)} to{opacity:1;transform:scale(1)} }
+@keyframes slideUpNews { from{opacity:0;transform:translateY(30px)} to{opacity:1;transform:translateY(0)} }
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.3} }
+.mfbtn {
+  background:rgba(255,255,255,.06);
+  border:1px solid rgba(0,229,255,.15);
+  color:rgba(136,146,176,.9);
+  border-radius:6px;
+  padding:5px 12px;
+  font-size:.78rem;
+  font-weight:600;
+  cursor:pointer;
+  transition:all .18s;
+  font-family:'DM Sans',sans-serif;
+}
+.mfbtn:hover { background:rgba(0,229,255,.1); color:#f0f4ff; border-color:rgba(0,229,255,.4); }
+.mfbtn.active { background:rgba(0,229,255,.15); color:#00e5ff; border-color:#00e5ff; }
+.modal-device-card {
+  background:#111630;
+  border:1px solid rgba(0,229,255,.1);
+  border-radius:14px;
+  padding:18px;
+  display:flex;
+  flex-direction:column;
+  transition:all .2s;
+  cursor:default;
+}
+.modal-device-card:hover { border-color:rgba(0,229,255,.3); transform:translateY(-3px); box-shadow:0 8px 24px rgba(0,229,255,.08); }
+.modal-device-icon { font-size:2.4rem; text-align:center; margin-bottom:10px; display:flex; align-items:center; justify-content:center; }
+.modal-device-name { font-family:'Syne',sans-serif; font-weight:700; font-size:.9rem; color:#f0f4ff; margin-bottom:6px; line-height:1.3; }
+.modal-device-spec { font-size:.76rem; color:rgba(136,146,176,.8); line-height:1.5; flex:1; margin-bottom:12px; }
+.modal-device-footer { display:flex; align-items:center; justify-content:space-between; gap:8px; }
+.modal-device-price { font-family:'Syne',sans-serif; font-weight:800; color:#f5c542; font-size:.95rem; }
+.modal-add-btn { background:rgba(0,229,255,.12); border:1px solid rgba(0,229,255,.3); color:#00e5ff; border-radius:7px; padding:7px 14px; font-size:.78rem; font-weight:700; cursor:pointer; transition:all .18s; white-space:nowrap; }
+.modal-add-btn:hover { background:rgba(0,229,255,.22); }
+.modal-ad

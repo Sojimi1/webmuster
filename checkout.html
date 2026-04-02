@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Checkout — Webmuster</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <!-- Paystack Inline JS — secure card payment modal -->
+  <script src="https://js.paystack.co/v1/inline.js"></script>
+  <style>
+    :root{
+      --navy:#0a0f2e;--deep:#060b20;--accent:#00e5ff;--gold:#f5c542;
+      --green:#00e676;--white:#f0f4ff;--muted:#8892b0;--card:#111630;
+      --border:rgba(0,229,255,0.15);--font-d:'Syne',sans-serif;--font-b:'DM Sans',sans-serif;
+    }
+    *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+    html{scroll-behavior:smooth;}
+    body{font-family:var(--font-b);background:var(--deep);color:var(--white);min-height:100vh;}
+    a{text-decoration:none;color:inherit;}
+    button{cursor:pointer;font-family:var(--font-b);}
+
+    /* NAV */
+    nav{
+      display:flex;align-items:center;justify-content:space-between;
+      padding:0 40px;height:68px;
+      background:rgba(6,11,32,.9);backdrop-filter:blur(20px);
+      border-bottom:1px solid var(--border);
+      position:sticky;top:0;z-index:100;
+    }
+    .logo{font-family:var(--font-d);font-size:1.4rem;font-weight:800;}
+    .logo span{color:var(--accent);}
+    .back-btn{
+      background:rgba(255,255,255,.06);border:1px solid var(--border);
+      color:var(--muted);border-radius:8px;padding:9px 18px;font-size:.83rem;font-weight:500;
+      transition:all .2s;
+    }
+    .back-btn:hover{color:var(--white);border-color:rgba(255,255,255,.2);}
+
+    /* LAYOUT */
+    .checkout-wrap{
+      max-width:1100px;margin:40px auto;padding:0 24px;
+      display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:start;
+    }
+
+    /* CARDS */
+    .card{
+      background:var(--card);border:1px solid var(--border);border-radius:18px;
+      padding:28px;margin-bottom:20px;
+    }
+    .card h2{
+      font-family:var(--font-d);font-size:1.05rem;font-weight:700;
+      margin-bottom:20px;display:flex;align-items:center;gap:8px;
+    }
+    .card h2 .step-num{
+      width:28px;height:28px;border-radius:50%;
+      background:rgba(0,229,255,.12);border:1px solid var(--border);
+      display:flex;align-items:center;justify-content:center;
+      font-size:.75rem;font-weight:700;color:var(--accent);flex-shrink:0;
+    }
+
+    /* FORM */
+    .form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+    .form-group{margin-bottom:14px;}
+    .form-group label{display:block;font-size:.74rem;color:var(--muted);margin-bottom:6px;font-weight:500;}
+    .form-group input,.form-group select,.form-group textarea{
+      width:100%;background:rgba(255,255,255,.05);border:1px solid var(--border);
+      border-radius:8px;padding:11px 14px;color:var(--white);font-size:.88rem;
+      font-family:var(--font-b);outline:none;transition:border-color .2s;
+    }
+    .form-group input:focus,.form-group select:focus{border-color:var(--accent);}
+    .form-group select option{background:var(--card);}
+    .form-error{color:#ff5252;font-size:.73rem;margin-top:4px;display:none;}
+    .form-group.error input,.form-group.error select{border-color:#ff5252;}
+    .form-group.error .form-error{display:block;}
+
+    /* PAYMENT METHOD TABS */
+    .payment-tabs{display:flex;gap:10px;margin-bottom:22px;flex-wrap:wrap;}
+    .pay-tab{
+      flex:1;min-width:120px;padding:14px;border-radius:10px;
+      background:rgba(255,255,255,.04);border:2px solid var(--border);
+      color:var(--muted);font-size:.84rem;font-weight:600;text-align:center;
+      transition:all .25s;display:flex;flex-direction:column;align-items:center;gap:6px;
+    }
+    .pay-tab .tab-icon{font-size:1.4rem;}
+    .pay-tab:hover{border-color:rgba(0,229,255,.3);color:var(--white);}
+    .pay-tab.active{border-color:var(--accent);background:rgba(0,229,255,.08);color:var(--white);}
+    .pay-tab.active .tab-icon{filter:none;}
+
+    /* PAYMENT PANELS */
+    .pay-panel{display:none;}
+    .pay-panel.active{display:block;}
+
+    /* BANK TRANSFER */
+    .bank-box{
+      background:rgba(0,229,255,.04);border:1px solid var(--border);
+      border-radius:12px;padding:20px;margin-bottom:14px;
+    }
+    .bank-box h4{font-family:var(--font-d);font-weight:700;font-size:.9rem;margin-bottom:14px;display:flex;align-items:center;gap:6px;}
+    .bank-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;}
+    .bank-row span:first-child{font-size:.75rem;color:var(--muted);}
+    .bank-row span:last-child{font-size:.9rem;font-weight:600;}
+    .acct-number{
+      font-size:1.6rem;font-weight:800;letter-spacing:3px;
+      color:var(--accent);font-family:var(--font-d);
+    }
+    .copy-btn{
+      background:rgba(0,229,255,.1);border:1px solid var(--border);
+      color:var(--accent);border-radius:6px;padding:5px 12px;font-size:.75rem;font-weight:600;
+      transition:all .2s;
+    }
+    .copy-btn:hover{background:rgba(0,229,255,.2);}
+    .transfer-note{
+      background:rgba(245,197,66,.06);border:1px solid rgba(245,197,66,.2);
+      border-radius:10px;padding:14px;font-size:.82rem;color:var(--muted);line-height:1.6;
+      margin-top:14px;
+    }
+    .transfer-note strong{color:var(--gold);}
+
+    /* CARD PAYMENT */
+    .card-info{
+      margin-bottom:8px;
+    }
+      background:rgba(0,229,255,.04);border:1px solid var(--border);
+      border-radius:12px;padding:20px;text-align:center;
+    }
+    .card-icons{display:flex;justify-content:center;gap:12px;margin:16px 0;}
+    .card-icon{
+      background:var(--white);border-radius:6px;padding:4px 10px;
+      font-size:.7rem;font-weight:800;color:#222;letter-spacing:.5px;
+    }
+    .card-icon.visa{background:#1a1f71;color:var(--white);}
+    .card-icon.mc{background:#eb001b;color:var(--white);}
+    .card-icon.verve{background:#00425f;color:var(--white);}
+    .card-desc{font-size:.83rem;color:var(--muted);line-height:1.6;margin-bottom:4px;}
+
+    /* ON-SITE */
+    .onsite-box{
+      background:rgba(0,230,118,.04);border:1px solid rgba(0,230,118,.15);
+      border-radius:12px;padding:22px;text-align:center;
+    }
+    .onsite-box .icon{font-size:2.5rem;margin-bottom:12px;}
+    .onsite-box p{font-size:.85rem;color:var(--muted);line-height:1.65;}
+    .onsite-box strong{color:var(--white);}
+
+    /* ORDER SUMMARY SIDEBAR */
+    .summary-sticky{position:sticky;top:88px;}
+    .summary-item{
+      display:flex;gap:12px;align-items:flex-start;
+      padding:12px 0;border-bottom:1px solid rgba(0,229,255,.07);
+    }
+    .summary-item:last-child{border-bottom:none;}
+    .s-icon{
+      width:44px;height:44px;border-radius:10px;
+      background:rgba(0,229,255,.07);border:1px solid var(--border);
+      display:flex;align-items:center;justify-content:center;
+      font-size:1.2rem;flex-shrink:0;
+    }
+    .s-info{flex:1;}
+    .s-info h4{font-size:.86rem;font-weight:600;margin-bottom:2px;}
+    .s-info p{font-size:.74rem;color:var(--muted);}
+    .s-price{font-family:var(--font-d);font-weight:700;color:var(--gold);font-size:.95rem;white-space:nowrap;}
+    .summary-total{
+      display:flex;justify-content:space-between;align-items:center;
+      padding:16px 0 0;margin-top:4px;border-top:1px solid var(--border);
+    }
+    .summary-total span:first-child{color:var(--muted);font-size:.88rem;}
+    .summary-total span:last-child{font-family:var(--font-d);font-weight:800;font-size:1.3rem;color:var(--gold);}
+    .empty-cart-msg{text-align:center;padding:30px;color:var(--muted);font-size:.88rem;}
+
+    /* PLACE ORDER BUTTON */
+    .place-order-btn{
+      width:100%;background:var(--accent);color:var(--navy);
+      border:none;border-radius:10px;padding:16px;
+      font-weight:800;font-size:1rem;margin-top:20px;
+      display:flex;align-items:center;justify-content:center;gap:8px;
+      transition:all .25s;
+    }
+    .place-order-btn:hover{box-shadow:0 14px 34px rgba(0,229,255,.4);transform:translateY(-1px);}
+    .place-order-btn:disabled{opacity:.5;cursor:not-allowed;transform:none;}
+    .secure-note{
+      text-align:center;font-size:.72rem;color:var(--muted);
+      margin-top:12px;display:flex;align-items:center;justify-content:center;gap:4px;
+    }
+
+    /* SUCCESS PAGE */
+    #success-screen{
+      display:none;min-height:80vh;
+      align-items:center;justify-content:center;padding:40px 20px;
+    }
+    #success-screen.show{display:flex;}
+    .success-box{
+      background:var(--card);border:1px solid var(--border);
+      border-radius:20px;padding:48px 40px;max-width:520px;text-align:center;
+    }
+    .success-icon{font-size:4rem;margin-bottom:16px;}
+    .success-box h2{font-family:var(--font-d);font-size:1.7rem;font-weight:800;margin-bottom:12px;}
+    .success-box p{color:var(--muted);font-size:.9rem;line-height:1.7;}
+    .order-ref-display{
+      background:rgba(0,229,255,.07);border:1px solid var(--border);
+      border-radius:10px;padding:14px 20px;margin:20px 0;
+      font-family:var(--font-d);font-size:1.1rem;font-weight:700;color:var(--accent);
+    }
+    .back-home{
+      display:inline-block;margin-top:20px;
+      background:var(--accent);color:var(--navy);
+      padding:13px 36px;border-radius:8px;font-weight:700;font-size:.95rem;
+      transition:all .2s;
+    }
+    .back-home:hover{box-shadow:0 10px 24px rgba(0,229,255,.35);}
+
+    /* TOAST */
+    #toast{
+      position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(12px);
+      background:var(--card);border:1px solid var(--border);border-radius:10px;
+      padding:11px 20px;font-size:.86rem;font-weight:500;
+      z-index:3000;opacity:0;transition:all .3s;pointer-events:none;
+      display:flex;gap:8px;white-space:nowrap;box-shadow:0 16px 40px rgba(0,0,0,.5);
+    }
+    #toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+    @media(max-width:900px){
+      .checkout-wrap{grid-template-columns:1fr;}
+      .summary-sticky{position:static;}
+      .form-row{grid-template-columns:1fr;}
+    }
+    @media(max-width:520px){nav{padding:0 16px;}}
+  </style>
+</head>
+<body>
+
+<div id="toast"><span id="ti"></span><span id="tm"></span></div>
+
+<!-- NAV -->
+<nav>
+  <a href="index.html" class="logo">Web<span>muster</span></a>
+  <a href="index.html" class="back-btn">← Back to Site</a>
+</nav>
+
+<!-- SUCCESS SCREEN -->
+<div id="success-screen">
+  <div class="success-box">
+    <div class="success-icon">🎉</div>
+    <h2>Order Confirmed!</h2>
+    <p>Thank you! Your booking and order has been received. Our team will contact you within <strong style="color:var(--white)">24 hours</strong> to confirm everything and discuss next steps.</p>
+    <div class="order-ref-display" id="success-ref">WM-XXXXXXXX</div>
+    <p id="success-payment-note"></p>
+    <a href="index.html" class="back-home">← Return to Homepage</a>
+  </div>
+</div>
+
+<!-- CHECKOUT CONTENT -->
+<div id="checkout-content">
+  <div class="checkout-wrap">
+
+    <!-- LEFT COLUMN: FORM -->
+    <div>
+      <!-- STEP 1: Your Details -->
+      <div class="card">
+        <h2><span class="step-num">1</span> Your Details</h2>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Full Name *</label>
+            <input type="text" id="c-name" placeholder="John Doe" required/>
+            <span class="form-error">Required</span>
+          </div>
+          <div class="form-group">
+            <label>Phone / WhatsApp *</label>
+            <input type="tel" id="c-phone" placeholder="08028878270 / 09022279548" required/>
+            <span class="form-error">Required</span>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Email Address *</label>
+          <input type="email" id="c-email" placeholder="you@company.com" required/>
+          <span class="form-error">Enter valid email</span>
+        </div>
+        <div class="form-group">
+          <label>Delivery / Office Address</label>
+          <input type="text" id="c-address" placeholder="14 Admiralty Way, Lekki, Lagos"/>
+        </div>
+      </div>
+
+      <!-- STEP 2: Payment Method -->
+      <div class="card">
+        <h2><span class="step-num">2</span> Choose Payment Method</h2>
+        <div class="payment-tabs">
+          <button class="pay-tab active" onclick="selectPayment('transfer', this)">
+            <span class="tab-icon">🏦</span>Bank Transfer
+          </button>
+          <button class="pay-tab" onclick="selectPayment('card', this)">
+            <span class="tab-icon">💳</span>Debit/Credit Card
+          </button>
+          <button class="pay-tab" onclick="selectPayment('onsite', this)">
+            <span class="tab-icon">🤝</span>Pay On-site
+          </button>
+        </div>
+
+        <!-- BANK TRANSFER PANEL -->
+        <div class="pay-panel active" id="panel-transfer">
+          <div class="bank-box" id="bank1-box">
+            <h4>🏦 <span id="d-bank1-name">United Bank for Africa (UBA)</span></h4>
+            <div class="bank-row">
+              <span>Account Name</span>
+              <span id="d-acct1-name">Webmuster Limited</span>
+            </div>
+            <div class="bank-row">
+              <span>Account Number</span>
+              <div style="display:flex;align-items:center;gap:10px">
+                <span class="acct-number" id="d-acct1-num">2120894415</span>
+                <button class="copy-btn" onclick="copyText('d-acct1-num')">Copy</button>
+              </div>
+            </div>
+          </div>
+          <div class="bank-box" id="bank2-box" style="display:none">
+            <h4>🏦 <span id="d-bank2-name">Secondary Bank</span></h4>
+            <div class="bank-row">
+              <span>Account Name</span>
+              <span id="d-acct2-name">Webmuster Limited</span>
+            </div>
+            <div class="bank-row">
+              <span>Account Number</span>
+              <div style="display:flex;align-items:center;gap:10px">
+                <span class="acct-number" id="d-acct2-num">——————</span>
+                <button class="copy-btn" onclick="copyText('d-acct2-num')">Copy</button>
+              </div>
+            </div>
+          </div>
+          <div class="transfer-note">
+            ⚠️ <strong>Important:</strong> After making the transfer, please send your payment receipt to
+            <strong><a href="mailto:webmuster@outlook.com" style="color:var(--accent)">webmuster@outlook.com</a></strong> or WhatsApp <strong>08028878270 / 09022279548</strong> with your
+            order reference number so we can confirm your payment quickly.
+          </div>
+        </div>
+
+        <!-- CARD PAYMENT PANEL -->
+        <div class="pay-panel" id="panel-card">
+          <div class="card-info">
+            <p class="card-desc">Pay securely with your debit or credit card. Powered by Paystack — Nigeria's most trusted payment gateway.</p>
+            <div class="card-icons">
+              <span class="card-icon visa">VISA</span>
+              <span class="card-icon mc">MC</span>
+              <span class="card-icon verve">VERVE</span>
+              <span class="card-icon" style="background:#252b3b;color:#f0f4ff;font-size:.6rem;font-weight:800;letter-spacing:.5px">MASTERCARD</span>
+            </div>
+            <p class="card-desc" style="font-size:.76rem;margin-top:6px">🔒 256-bit SSL encrypted. Your card details go directly to Paystack — never stored on our servers.</p>
+          </div>
+
+          <!-- Paystack card payment button — always visible, always works -->
+          <div id="paystack-card-area" style="margin-top:18px">
+            <button id="paystack-pay-btn" onclick="triggerPaystackCard()"
+              style="width:100%;background:linear-gradient(135deg,#00e5ff,#0099cc);color:#0a0f2e;border:none;border-radius:12px;padding:16px 24px;font-family:'Syne',sans-serif;font-weight:800;font-size:1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;letter-spacing:.3px;transition:all .2s">
+              💳 &nbsp;Pay Now with Card →
+            </button>
+            <p style="text-align:center;font-size:.73rem;color:var(--muted);margin-top:10px">
+              🔒 You'll enter your card details on Paystack's secure page · Takes under 30 seconds
+            </p>
+          </div>
+        </div>
+
+        <!-- ON-SITE PANEL -->
+        <div class="pay-panel" id="panel-onsite">
+          <div class="onsite-box">
+            <div class="icon">🤝</div>
+            <p style="margin-bottom:16px">Confirm your order now and pay when our team contacts you — or visit us directly at:</p>
+            <div style="background:rgba(0,229,255,.05);border:1px solid rgba(0,229,255,.1);border-radius:10px;padding:14px;text-align:left;margin-bottom:14px">
+              <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
+                <span>📍</span><strong style="color:var(--white);font-size:.85rem">14 Admiralty Way, Lekki Phase 1, Lagos</strong>
+              </div>
+              <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
+                <span>📞</span><span style="font-size:.85rem;color:var(--muted)">08028878270 / 09022279548</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:8px">
+                <span>🕐</span><span style="font-size:.82rem;color:var(--muted)">Mon–Fri 8am–6pm · Sat 10am–2pm</span>
+              </div>
+            </div>
+            <p style="font-size:.8rem;color:var(--muted);line-height:1.65">
+              ✅ Your order will be reserved immediately.<br/>
+              📲 We'll WhatsApp you within <strong style="color:var(--white)">24 hours</strong> to confirm details and arrange payment.<br/>
+              💵 We accept <strong style="color:var(--white)">Cash, Bank Transfer, or Card</strong> on arrival.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- PLACE ORDER BUTTON -->
+      <button class="place-order-btn" id="place-order-btn" onclick="placeOrder()">
+        🔒 Confirm Order
+      </button>
+      <div class="secure-note">🔒 Secure checkout · Your data is safe with us</div>
+    </div>
+
+    <!-- RIGHT COLUMN: ORDER SUMMARY -->
+    <div class="summary-sticky">
+      <div class="card">
+        <h2>🛒 Order Summary</h2>
+        <div id="summary-items">
+          <div class="empty-cart-msg">Your cart is empty.<br/><a href="index.html" style="color:var(--accent)">← Go back and add items</a></div>
+        </div>
+        <div class="summary-total">
+          <span>Total Amount</span>
+          <span id="summary-total">₦0</span>
+        </div>
+      </div>
+
+      <!-- NEED HELP -->
+      <div class="card" style="background:rgba(0,229,255,.03)">
+        <h2 style="font-size:.9rem">💬 Need Help?</h2>
+        <p style="font-size:.82rem;color:var(--muted);line-height:1.6;margin-top:-4px">
+          Call or WhatsApp us:<br/>
+          <a href="tel:08028878270" style="color:var(--accent);font-weight:600">08028878270 / 09022279548</a><br/>
+          <a href="mailto:webmuster@outlook.com" style="color:var(--accent)">webmuster@outlook.com</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ══════════════════════════════════════════════════════════
+   PAYSTACK PUBLIC KEY — PASTE YOUR KEY HERE
+   ──────────────────────────────────────────────────────────
+   1. Sign up free at https://paystack.com
+   2. Dashboard → Settings → API Keys & Webhooks
+   3. Copy your Public Key (starts pk_test_ or pk_live_)
+   4. Replace the string below with your actual key
+
+   TEST  → pk_test_xxxxxxxxxxxxxxxxxxxxxxxxxxxx
+   LIVE  → pk_live_xxxxxxxxxxxxxxxxxxxxxxxxxxxx
+
+   ⚠️  This is your PUBLIC key only — safe in HTML files.
+       Your SECRET key goes ONLY in api.php — never here.
+══════════════════════════════════════════════════════════ */
+let PAYSTACK_PUBLIC_KEY = 'pk_test_c8afe1bd46079bf842867adf9d67aa25a1520e03';
+
+const API_URL = 'api.php';
+const COMPANY_PHONE  = ['08028878270', '09022279548'];
+const COMPANY_EMAIL  = 'webmuster@outlook.com';
+const COMPANY_EMAIL2 = 'enquiries@webmuster.net';
+
+/* ══════════════════════════════════
+   CART
+══════════════════════════════════ */
+let cart = [];
+let selectedPayment = 'transfer';
+let orderRef = '';
+
+function loadCart() {
+  try { cart = JSON.parse(localStorage.getItem('webmuster_cart') || '[]'); } catch(e){ cart = []; }
+  renderSummary();
+}
+
+function formatNaira(n) { return '₦' + parseFloat(n).toLocaleString('en-NG'); }
+function getTotal() { return cart.reduce((s,c) => s + (parseFloat(c.price)*(c.qty||1)),0); }
+
+function renderSummary() {
+  const el = document.getElementById('summary-items');
+  if (!cart.length) {
+    el.innerHTML = `<div class="empty-cart-msg">Cart is empty.<br/><a href="index.html" style="color:var(--accent)">← Add items</a></div>`;
+    document.getElementById('summary-total').textContent = '₦0';
+    document.getElementById('place-order-btn').disabled = true;
+    return;
+  }
+  el.innerHTML = cart.map(item => {
+    let displayIcon = item.icon || '📦';
+    if (item.image && item.image.startsWith('images/')) {
+      displayIcon = `<img src="${item.image}" alt="${item.name}" style="width:32px;height:32px;border-radius:6px;object-fit:cover;">`;
+    } else if (item.icon && item.icon.startsWith('images/')) {
+      displayIcon = `<img src="${item.icon}" alt="${item.name}" style="width:32px;height:32px;border-radius:6px;object-fit:cover;">`;
+    }
+    return `
+    <div class="summary-item">
+      <div class="s-icon">${displayIcon}</div>
+      <div class="s-info">
+        <h4>${item.name}</h4>
+        <p>${item.type||''}${item.qty>1?' × '+item.qty:''}</p>
+      </div>
+      <div class="s-price">${formatNaira(item.price*(item.qty||1))}</div>
+    </div>`;
+  }).join('');
+  document.getElementById('summary-total').textContent = formatNaira(getTotal());
+  document.getElementById('place-order-btn').disabled = false;
+}
+
+/* ══════════════════════════════════
+   BANK DETAILS — load from API/localStorage
+══════════════════════════════════ */
+async function loadBankDetails() {
+  let settings = {};
+  try {
+    const r = await fetch(`${API_URL}?action=get_bank`);
+    const d = await r.json();
+    if (d.success) settings = d.settings || {};
+  } catch(e) {
+    settings = JSON.parse(localStorage.getItem('wm_bank') || '{}');
+  }
+
+  // Only override bank details if the admin has actually set them
+  if (settings.bank_name)      document.getElementById('d-bank1-name').textContent = settings.bank_name;
+  if (settings.account_name)   document.getElementById('d-acct1-name').textContent = settings.account_name;
+  if (settings.account_number) document.getElementById('d-acct1-num').textContent  = settings.account_number;
+
+  if (settings.bank_name_2 && settings.account_number_2) {
+    document.getElementById('bank2-box').style.display = 'block';
+    document.getElementById('d-bank2-name').textContent = settings.bank_name_2;
+    document.getElementById('d-acct2-name').textContent = settings.account_name_2;
+    document.getElementById('d-acct2-num').textContent  = settings.account_number_2;
+  }
+
+  // Admin-saved key overrides the hardcoded key (optional — works without this too)
+  if (settings.paystack_public && settings.paystack_public.startsWith('pk_')) {
+    PAYSTACK_PUBLIC_KEY = settings.paystack_public;
+  }
+}
+
+/* ══════════════════════════════════
+   PAYMENT METHOD TABS
+══════════════════════════════════ */
+function selectPayment(method, btn) {
+  selectedPayment = method;
+  document.querySelectorAll('.pay-tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.pay-panel').forEach(p => p.classList.remove('active'));
+  document.getElementById('panel-' + method).classList.add('active');
+
+  // Update button label
+  const labels = { transfer:'Confirm Order & Pay via Transfer', card:'Pay Now with Card', onsite:'Confirm Order (Pay Later)' };
+  document.getElementById('place-order-btn').innerHTML = `🔒 ${labels[method]}`;
+}
+
+/* ══════════════════════════════════
+   VALIDATION
+══════════════════════════════════ */
+function validate() {
+  let ok = true;
+  const fields = [
+    { id:'c-name',  test: v => v.trim().length > 1, msg:'Enter your full name' },
+    { id:'c-email', test: v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v), msg:'Enter a valid email' },
+    { id:'c-phone', test: v => v.trim().length > 6, msg:'Enter your phone number' },
+  ];
+  fields.forEach(f => {
+    const el = document.getElementById(f.id);
+    const g  = el.closest('.form-group');
+    const err = g.querySelector('.form-error');
+    if (!f.test(el.value)) {
+      g.classList.add('error');
+      if (err) err.textContent = f.msg;
+      ok = false;
+    } else {
+      g.classList.remove('error');
+    }
+  });
+  return ok;
+}
+
+/* ══════════════════════════════════
+   PLACE ORDER
+   Card tab: triggerPaystackCard() handles payment.
+   Transfer / On-site: save order directly.
+══════════════════════════════════ */
+async function placeOrder() {
+  if (!cart.length) { showToast('Your cart is empty', '⚠️'); return; }
+  if (!validate())  { showToast('Please fill all required fields', '⚠️'); return; }
+
+  if (selectedPayment === 'card') {
+    // Card payment is triggered directly from the "Pay Now with Card" button
+    // This button is always visible in the card panel — no need to go through placeOrder
+    triggerPaystackCard();
+    return;
+  }
+
+  await submitOrder('pending_payment');
+}
+
+/* ══════════════════════════════════
+   PAYSTACK CARD PAYMENT
+   Triggered by the "Pay Now with Card" button
+   in the card panel — or by the main Confirm
+   Order button when card tab is active.
+
+   Uses PaystackPop (standard inline.js v1)
+   which opens Paystack's secure modal overlay
+   where the customer enters card number,
+   expiry, and CVV. This is the official,
+   PCI-compliant approach used by all major
+   Nigerian e-commerce sites.
+══════════════════════════════════ */
+function triggerPaystackCard() {
+  // Step 1: Validate customer details first
+  if (!cart.length) { showToast('Your cart is empty', '⚠️'); return; }
+  if (!validate())  { showToast('Please fill your name, phone and email first', '⚠️'); return; }
+
+  // Step 2: Check if Paystack is loaded
+  if (typeof PaystackPop === 'undefined') {
+    showToast('Paystack is not loaded. Please check your internet connection and try again.', '⚠️');
+    console.error('PaystackPop is not defined. Paystack script may not have loaded.');
+    return;
+  }
+
+  // Step 3: Validate Paystack key is configured
+  if (!PAYSTACK_PUBLIC_KEY || PAYSTACK_PUBLIC_KEY.includes('xxxxxxx')) {
+    showToast('Card payment not yet configured. Please use Bank Transfer.', '⚠️');
+    document.querySelector('.pay-tab[onclick*="transfer"]')?.click();
+    return;
+  }
+
+  const name  = document.getElementById('c-name').value.trim();
+  const email = document.getElementById('c-email').value.trim();
+  const phone = document.getElementById('c-phone').value.trim();
+  const total = Math.round(getTotal() * 100); // kobo — 1 Naira = 100 kobo
+  const ref   = 'WM-' + Date.now() + '-' + Math.random().toString(36).substring(2,6).toUpperCase();
+
+  // Step 3: Show loading state on button
+  const payBtn = document.getElementById('paystack-pay-btn');
+  if (payBtn) { payBtn.disabled = true; payBtn.innerHTML = '⏳ Opening secure payment…'; }
+
+  // Step 4: Launch Paystack using the v1 API
+  console.log('Setting up Paystack with key:', PAYSTACK_PUBLIC_KEY.substring(0, 10) + '...');
+  console.log('PaystackPop available:', typeof PaystackPop);
+  console.log('PaystackPop.setup available:', typeof PaystackPop?.setup);
+
+  if (typeof PaystackPop === 'undefined') {
+    console.error('PaystackPop is not loaded. Check your internet connection and ad blocker.');
+    showToast('Payment system not loaded. Please refresh the page and try again.', '❌');
+    if (payBtn) { payBtn.disabled = false; payBtn.innerHTML = '💳 &nbsp;Pay Now with Card →'; }
+    return;
+  }
+
+  PaystackPop.setup({
+    key: PAYSTACK_PUBLIC_KEY,
+    email: email,
+    amount: total,
+    currency: 'NGN',
+    ref: ref,
+    firstname: name.split(' ')[0] || name,
+    lastname: name.split(' ').slice(1).join(' ') || '',
+    phone: phone,
+    label: 'Webmuster',
+    metadata: {
+      custom_fields: [
+        { display_name: 'Customer Name', variable_name: 'customer_name', value: name },
+        { display_name: 'Phone', variable_name: 'customer_phone', value: phone },
+        { display_name: 'Items', variable_name: 'order_items', value: cart.map(i => i.name).join(', ').substring(0, 100) }
+      ]
+    },
+    channels: ['card', 'bank', 'ussd', 'qr', 'mobile_money', 'bank_transfer'],
+    callback: async function(response) {
+      console.log('Paystack success callback:', response);
+      if (payBtn) { payBtn.innerHTML = '✅ Payment confirmed! Saving order…'; }
+      await submitOrder('paid', response.reference);
+    },
+    onClose: function() {
+      console.log('Paystack modal cancelled by user');
+      if (payBtn) {
+        payBtn.disabled = false;
+        payBtn.innerHTML = '💳 &nbsp;Pay Now with Card →';
+      }
+      showToast('Payment window closed — you can try again anytime.', 'ℹ️');
+    }
+  });
+}
+
+/* ══════════════════════════════════
+   SUBMIT ORDER TO API
+══════════════════════════════════ */
+async function submitOrder(paymentStatus, paystackRef, cardInfo) {
+  const btn = document.getElementById('place-order-btn');
+  btn.disabled = true;
+  btn.innerHTML = '⏳ Processing…';
+
+  const customer = {
+    name:    document.getElementById('c-name').value,
+    email:   document.getElementById('c-email').value,
+    phone:   document.getElementById('c-phone').value,
+    address: document.getElementById('c-address').value,
+    payment: selectedPayment,
+  };
+
+  const orderData = {
+    customer,
+    items:          cart,
+    total:          getTotal(),
+    payment_status: paymentStatus,
+    paystack_ref:   paystackRef || null,
+    card_info:      cardInfo    || null,   // last 4 digits + name (no sensitive data stored)
+  };
+
+  // ── STEP 1: Always save to localStorage first (instant, works offline) ──
+  let ref = 'WM-' + Math.random().toString(36).substring(2,10).toUpperCase();
+  const localOrder = {
+    id: Date.now(), order_ref: ref,
+    customer_name:    customer.name,
+    customer_email:   customer.email,
+    customer_phone:   customer.phone,
+    customer_address: customer.address,
+    payment_method:   customer.payment,
+    items: cart, total_amount: getTotal(),
+    status: 'pending', payment_status: paymentStatus,
+    project_start: getProjectStart(),
+    paystack_ref:  paystackRef || null,
+    card_last4:    cardInfo?.lastFour || null,
+    created_at:    new Date().toISOString(), notes: ''
+  };
+  const orders = JSON.parse(localStorage.getItem('wm_orders') || '[]');
+  orders.unshift(localOrder);
+  localStorage.setItem('wm_orders', JSON.stringify(orders));
+
+  // ── STEP 2: Sync to PHP/MySQL backend ──
+  try {
+    const r = await fetch(`${API_URL}?action=save_order`, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(orderData)
+    });
+    const d = await r.json();
+    if (d.success && d.order_ref) {
+      const storedOrders = JSON.parse(localStorage.getItem('wm_orders') || '[]');
+      const idx = storedOrders.findIndex(o => o.order_ref === ref);
+      if (idx > -1) { storedOrders[idx].order_ref = d.order_ref; localStorage.setItem('wm_orders', JSON.stringify(storedOrders)); }
+      ref = d.order_ref;
+    }
+  } catch(e) {
+    // Already saved to localStorage — continue
+  }
+
+  localStorage.removeItem('webmuster_cart');
+  orderRef = ref;
+  showSuccess(ref, paymentStatus, cardInfo);
+}
+
+function getProjectStart() {
+  const booking = cart.find(c => c.type === 'Service Booking');
+  return booking ? booking.startDate || null : null;
+}
+
+function showSuccess(ref, payStatus, cardInfo) {
+  document.getElementById('checkout-content').style.display = 'none';
+  document.getElementById('success-ref').textContent = ref;
+
+  let note = '';
+  if (payStatus === 'paid') {
+    note = '✅ Payment confirmed via card. We\'ll be in touch within 24 hours.';
+  } else if (selectedPayment === 'transfer') {
+    note = `⚠️ Please complete your bank transfer to UBA — Webmuster Limited — 2120894415, then send your receipt to webmuster@outlook.com or WhatsApp 08028878270 with reference <strong>${ref}</strong>.`;
+  } else if (selectedPayment === 'card' && cardInfo) {
+    note = `💳 We received your card details (ending ${cardInfo.lastFour}). Our team will call you within <strong>2 hours</strong> on the number you provided to process the payment securely.`;
+  } else {
+    note = `📲 Your order is reserved! We'll WhatsApp you at the number you provided within <strong>24 hours</strong> to confirm details and arrange payment. We accept Cash, Transfer, or Card on arrival.`;
+  }
+  document.getElementById('success-payment-note').innerHTML = note;
+  document.getElementById('success-screen').classList.add('show');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+/* ══════════════════════════════════
+   COPY ACCOUNT NUMBER
+══════════════════════════════════ */
+function copyText(id) {
+  const text = document.getElementById(id).textContent;
+  navigator.clipboard.writeText(text).then(() => showToast('Account number copied!', '📋'));
+}
+
+/* ══════════════════════════════════
+   TOAST
+══════════════════════════════════ */
+let toastTimer;
+function showToast(msg, icon='✅') {
+  const t = document.getElementById('toast');
+  document.getElementById('ti').textContent = icon;
+  document.getElementById('tm').textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 3500);
+}
+
+/* ══════════════════════════════════
+   INIT
+══════════════════════════════════ */
+document.addEventListener('DOMContentLoaded', () => {
+  loadCart();
+  loadBankDetails();
+  const transferTab = document.querySelector('.pay-tab');
+  if (transferTab) selectPayment('transfer', transferTab);
+});
+</script>
+</body>
+</html>
